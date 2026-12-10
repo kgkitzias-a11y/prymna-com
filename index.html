@@ -3,176 +3,596 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prymna Puzzles · Large-Print Puzzle Books by Samuel J. Alexander</title>
-  <meta name="description" content="Genuine large-print Sudoku, Word Search, Mental Math, Anagrams &amp; Crosswords in EN, DE, FR, IT &amp; ES.">
+  <title>Prymna Puzzles · Genuine Large-Print Puzzle Books by Samuel J. Alexander</title>
+  <meta name="description" content="Luxury large-print Sudoku, Crosswords, Mazes, Mental Math, Anagrams &amp; Word Search books in EN, DE, FR/QC, IT &amp; ES. Download our free 20-puzzle sampler PDF.">
+  <link rel="canonical" href="https://prymna.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prymna Puzzles">
+  <meta property="og:title" content="Prymna Puzzles · Genuine Large-Print Puzzle Books by Samuel J. Alexander">
+  <meta property="og:description" content="Luxury large-print Sudoku, Crosswords, Mazes, Mental Math, Anagrams &amp; Word Search books in EN, DE, FR/QC, IT &amp; ES. Download our free 20-puzzle sampler PDF.">
+  <meta property="og:url" content="https://prymna.com/">
+  <meta property="og:image" content="https://prymna.com/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prymna Puzzles · Genuine Large-Print Puzzle Books by Samuel J. Alexander">
+  <meta name="twitter:description" content="Luxury large-print Sudoku, Crosswords, Mazes, Mental Math, Anagrams &amp; Word Search books in EN, DE, FR/QC, IT &amp; ES. Download our free 20-puzzle sampler PDF.">
+  <meta name="twitter:image" content="https://prymna.com/assets/og-card.jpg">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">
-      <img src="/assets/logo.png" alt="Prymna Puzzles Logo">
-      <span>
-        <span class="brand-title">Prymna Puzzles</span>
-        <span class="brand-sub">Samuel J. Alexander · Large-Print Editions</span>
-      </span>
+    <a class="brand" href="/" aria-label="Prymna Puzzles Home">
+      <img src="/assets/logo-color.svg" alt="Prymna Puzzles">
     </a>
-    <nav class="main-nav">
-      <a href="/#books">Books</a>
-      <a href="/bonus/">Free Bonus Pack</a>
-      <a href="/bulk/">Care Homes &amp; Schools</a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="/#books" data-i18n="nav_books">Library</a>
+      <a href="/#try-it" data-i18n="nav_try">Try a Puzzle</a>
+      <a href="/#craft" data-i18n="nav_craft">Craft</a>
+      <a href="/bulk/" data-i18n="nav_bulk">Care Homes &amp; Schools</a>
       <a href="/impressum/">Impressum</a>
-      <a href="/privacy/">Privacy</a>
     </nav>
+    <div class="header-controls">
+      <button class="a11y-btn" id="lpToggle" type="button" aria-pressed="false" title="Toggle Large-Print reading mode">A+ Large Print</button>
+      <a class="nav-cta" href="/bonus/" data-i18n="nav_bonus">Free 20-Puzzle PDF</a>
+      <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="/#books">Library</a>
+    <a href="/#try-it">Try a Live Puzzle</a>
+    <a href="/bonus/">Free 20-Puzzle Bonus Pack (PDF)</a>
+    <a href="/bulk/">Care Homes &amp; Schools (EN)</a>
+    <a href="/de/einrichtungen/">Seniorenheime (DE)</a>
+    <a href="/fr/etablissements/">Établissements (FR / QC)</a>
+    <a href="/impressum/">Impressum</a>
+    <a href="/privacy/">Privacy</a>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="lang-bar" style="margin-bottom:20px;" role="group" aria-label="Language">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('de')">DE</button>
-      <button class="lang-btn" onclick="setLang('fr')">FR / QC</button>
-      <button class="lang-btn" onclick="setLang('it')">IT</button>
-      <button class="lang-btn" onclick="setLang('es')">ES</button>
+<section class="hero-editorial">
+  <div class="hero-bg" style="background-image:url('/assets/img/hero_atelier.webp');" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button class="lang-btn active" type="button" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" type="button" onclick="setLang('de')">DE</button>
+        <button class="lang-btn" type="button" onclick="setLang('fr')">FR / QC</button>
+        <button class="lang-btn" type="button" onclick="setLang('it')">IT</button>
+        <button class="lang-btn" type="button" onclick="setLang('es')">ES</button>
+      </div>
+      <div class="kicker kicker-gold" id="h-kicker">Prymna Puzzles · Independent Large-Print Press</div>
+      <h1 id="h-title">Genuine Large-Print <em>Puzzle Books</em> — Crafted for Quiet Clarity.</h1>
+      <p class="hero-sub" id="h-sub">Screen-free word searches, Sudoku, crosswords, wide-path mazes, mental math, and anagrams by Samuel J. Alexander. Every grid is machine-verified for unique solutions and printed in crisp 30–36pt comfort.</p>
+      <div class="cta-row">
+        <a class="btn btn-orange" id="h-cta1" href="/bonus/">Download Free 20-Puzzle Pack (PDF)</a>
+        <a class="btn btn-glass" id="h-cta2" href="https://www.amazon.com/author/samueljalexander" target="_blank" rel="noopener">+ Follow Samuel J. Alexander</a>
+      </div>
+      <div class="hero-micro">
+        <span>20 Free Puzzles · 7 Formats</span>
+        <span>Zero-Glare Large Print</span>
+        <span>Zero Cookies · DSGVO Safe</span>
+      </div>
     </div>
-    <h1 id="h-title">Genuine Large-Print Puzzle Books — Crafted for Comfort &amp; Clarity.</h1>
-    <p id="h-sub">Screen-free word searches, Sudoku, crosswords, math puzzles, and anagrams by Samuel J. Alexander. Every grid is verified for unique solutions, crisp high-contrast 30pt–36pt print, and comfortable margins.</p>
-    <div class="cta-row">
-      <a class="btn btn-gold" id="h-cta1" href="/bonus/">Download Free 15-Puzzle Bonus Pack (PDF)</a>
-      <a class="btn btn-outline" id="h-cta2" href="https://www.amazon.com/author/samueljalexander" target="_blank" rel="noopener">+ Follow Samuel J. Alexander on Amazon</a>
+    <div class="hero-trio" aria-label="Bestselling Prymna Editions">
+      <a class="trio-book trio-left" href="https://www.amazon.ca/dp/B0HHFVH29B" target="_blank" rel="noopener" title="Mots cachés pour enfants">
+        <img src="/assets/covers/ws-fr-102.webp" alt="Mots cachés pour enfants" width="520" height="673">
+      </a>
+      <a class="trio-book trio-center" href="https://www.amazon.de/dp/B0HJVZ78VD" target="_blank" rel="noopener" title="Matherätsel für Senioren, Band 1">
+        <img src="/assets/covers/mth-de-101.webp" alt="Matherätsel für Senioren Band 1" width="520" height="673">
+      </a>
+      <a class="trio-book trio-right" href="https://www.amazon.fr/dp/B0HSSH3DGH" target="_blank" rel="noopener" title="Mots fléchés du quotidien">
+        <img src="/assets/covers/cwd-fr-101.webp" alt="Mots fléchés du quotidien" width="520" height="673">
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="spec-strip" aria-label="Publisher Credentials">
+  <div class="wrap spec-grid">
+    <div class="spec-item">
+      <div class="spec-num">108+</div>
+      <div class="spec-lbl" id="sp-1">Published Large-Print Editions</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-num">30–36 pt</div>
+      <div class="spec-lbl" id="sp-2">True Eye-Friendly Grid Print</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-num">5 Languages</div>
+      <div class="spec-lbl" id="sp-3">EN · DE · FR/QC · IT · ES</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-num">20 Free</div>
+      <div class="spec-lbl" id="sp-4">7-Format Printable Sampler PDF</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="try-it">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker" id="tr-kicker">Interactive Sampler</div>
+        <h2 class="section-title" id="tr-title">Experience Prymna Clarity in 30 Seconds</h2>
+        <p class="section-lead" id="tr-lead">Play a quick large-print warm-up right here or drag the typography slider to see why readers switch away from cramped pocket puzzle books.</p>
+      </div>
+    </div>
+    <div class="studio-card reveal">
+      <div class="studio-tabs" role="tablist">
+        <button class="studio-tab active" type="button" role="tab" onclick="switchStudio('ws', this)">1. Live Large-Print Word Search</button>
+        <button class="studio-tab" type="button" role="tab" onclick="switchStudio('clarity', this)">2. 10pt vs. 32pt Font-Size Slider</button>
+        <button class="studio-tab" type="button" role="tab" onclick="switchStudio('math', this)">3. Mental Math Warm-Up</button>
+      </div>
+      <div class="studio-pane active" id="pane-ws">
+        <div class="ws-grid" id="wsGrid" aria-label="Interactive mini word search">
+          <button type="button" class="ws-cell" data-rc="0-0">S</button><button type="button" class="ws-cell" data-rc="0-1">U</button><button type="button" class="ws-cell" data-rc="0-2">N</button><button type="button" class="ws-cell" data-rc="0-3">R</button><button type="button" class="ws-cell" data-rc="0-4">L</button><button type="button" class="ws-cell" data-rc="0-5">M</button><button type="button" class="ws-cell" data-rc="1-0">B</button><button type="button" class="ws-cell" data-rc="1-1">T</button><button type="button" class="ws-cell" data-rc="1-2">O</button><button type="button" class="ws-cell" data-rc="1-3">A</button><button type="button" class="ws-cell" data-rc="1-4">E</button><button type="button" class="ws-cell" data-rc="1-5">P</button><button type="button" class="ws-cell" data-rc="2-0">O</button><button type="button" class="ws-cell" data-rc="2-1">E</button><button type="button" class="ws-cell" data-rc="2-2">C</button><button type="button" class="ws-cell" data-rc="2-3">A</button><button type="button" class="ws-cell" data-rc="2-4">L</button><button type="button" class="ws-cell" data-rc="2-5">M</button><button type="button" class="ws-cell" data-rc="3-0">O</button><button type="button" class="ws-cell" data-rc="3-1">A</button><button type="button" class="ws-cell" data-rc="3-2">V</button><button type="button" class="ws-cell" data-rc="3-3">T</button><button type="button" class="ws-cell" data-rc="3-4">W</button><button type="button" class="ws-cell" data-rc="3-5">N</button><button type="button" class="ws-cell" data-rc="4-0">K</button><button type="button" class="ws-cell" data-rc="4-1">L</button><button type="button" class="ws-cell" data-rc="4-2">R</button><button type="button" class="ws-cell" data-rc="4-3">I</button><button type="button" class="ws-cell" data-rc="4-4">D</button><button type="button" class="ws-cell" data-rc="4-5">S</button><button type="button" class="ws-cell" data-rc="5-0">G</button><button type="button" class="ws-cell" data-rc="5-1">T</button><button type="button" class="ws-cell" data-rc="5-2">E</button><button type="button" class="ws-cell" data-rc="5-3">A</button><button type="button" class="ws-cell" data-rc="5-4">M</button><button type="button" class="ws-cell" data-rc="5-5">P</button>
+        </div>
+        <div>
+          <h3 style="margin:0 0 10px; font-size:1.55rem; color:var(--navy);">Find All 4 Relaxing Words</h3>
+          <p style="margin:0; color:var(--muted);">Tap letters on the grid to highlight each hidden word (across or down). Need a gentle nudge? Click any word pill below.</p>
+          <div class="ws-words" id="wsWords">
+            <button type="button" class="ws-word" data-w="SUN">SUN</button>
+            <button type="button" class="ws-word" data-w="BOOK">BOOK</button>
+            <button type="button" class="ws-word" data-w="CALM">CALM</button>
+            <button type="button" class="ws-word" data-w="TEA">TEA</button>
+          </div>
+          <p id="wsStatus" style="font-weight:700; color:var(--sage); min-height:26px; margin:0 0 18px;"></p>
+          <div class="cta-row">
+            <a class="btn btn-navy" href="/bonus/">Download All 20 Free Printable Puzzles &rarr;</a>
+            <button type="button" class="btn btn-outline-dark" onclick="resetWS()">Reset Grid</button>
+          </div>
+        </div>
+      </div>
+      <div class="studio-pane" id="pane-clarity">
+        <div class="clarity-stage">
+          <div id="clarityBadge" style="font-size:0.78rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--sage); margin-bottom:14px;">PRYMNA STANDARD · 32 PT COMFORT</div>
+          <div class="clarity-sample" id="claritySample" style="font-size:32px;">
+            G A R D E N<br>
+            S U N R I S<br>
+            R O B I N E
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 10px; font-size:1.55rem; color:var(--navy);">Compare Pocket Print vs. Real Large Print</h3>
+          <p style="margin:0; color:var(--muted);">Most mass-market puzzle books shrink grids to 9–11pt to save paper. Slide from 10pt up to 36pt to feel the immediate visual relief built into every Prymna edition.</p>
+          <input type="range" min="10" max="36" value="32" class="clarity-slider" id="clarityRange" aria-label="Font size comparison slider">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700; color:var(--muted); margin-bottom:22px;">
+            <span>10pt Cramped Pocket</span>
+            <span id="clarityVal" style="color:var(--orange);">32 pt</span>
+            <span>36pt Extra Large</span>
+          </div>
+          <a class="btn btn-orange" href="/assets/Prymna_Puzzles_Free_20_Bonus_Pack.pdf" download>Test It on Paper — Free 20-Puzzle PDF</a>
+        </div>
+      </div>
+      <div class="studio-pane" id="pane-math">
+        <div>
+          <div class="math-q-card">
+            <span class="math-eq">47 + 38 = ?</span>
+            <div class="math-opts">
+              <button type="button" class="math-opt" onclick="checkMath(this,false)">83</button>
+              <button type="button" class="math-opt" onclick="checkMath(this,true)">85</button>
+              <button type="button" class="math-opt" onclick="checkMath(this,false)">87</button>
+            </div>
+          </div>
+          <div class="math-q-card">
+            <span class="math-eq">84 &minus; 29 = ?</span>
+            <div class="math-opts">
+              <button type="button" class="math-opt" onclick="checkMath(this,true)">55</button>
+              <button type="button" class="math-opt" onclick="checkMath(this,false)">53</button>
+              <button type="button" class="math-opt" onclick="checkMath(this,false)">57</button>
+            </div>
+          </div>
+          <div class="math-q-card" style="margin-bottom:0;">
+            <span class="math-eq">12 &times; 7 = ?</span>
+            <div class="math-opts">
+              <button type="button" class="math-opt" onclick="checkMath(this,false)">78</button>
+              <button type="button" class="math-opt" onclick="checkMath(this,false)">82</button>
+              <button type="button" class="math-opt" onclick="checkMath(this,true)">84</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 10px; font-size:1.55rem; color:var(--navy);">Inspired by Our #1 German Mental Math Series</h3>
+          <p style="margin:0 0 22px; color:var(--muted);">Our <em>Matherätsel für Senioren</em> volumes pair 640 everyday arithmetic challenges with bold 30-point digits and generous writing room — designed for joyful 10-minute morning sessions.</p>
+          <a class="btn btn-navy" href="/bonus/">Get 30 More Math Warm-Ups + 6 Other Puzzle Types &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-stone" id="books">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker" id="lib-kicker">The Prymna Library</div>
+        <h2 class="section-title" id="lib-title">Featured Large-Print Editions</h2>
+        <p class="section-lead" id="lib-lead">Real covers from our highest-ranked editions across Amazon.de, Amazon.fr, Amazon.ca, Amazon.es, Amazon.it, and Amazon.com.</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter books by language">
+        <button class="filter-pill active" type="button" onclick="filterBooks('all', this)">All (12)</button>
+        <button class="filter-pill" type="button" onclick="filterBooks('de', this)">Deutsch</button>
+        <button class="filter-pill" type="button" onclick="filterBooks('fr', this)">Français / QC</button>
+        <button class="filter-pill" type="button" onclick="filterBooks('es', this)">Español</button>
+        <button class="filter-pill" type="button" onclick="filterBooks('it', this)">Italiano</button>
+        <button class="filter-pill" type="button" onclick="filterBooks('en', this)">English</button>
+      </div>
+    </div>
+    <div class="book-grid reveal" id="bookGrid">
+      
+      <article class="book-card" data-lang="de">
+        <div class="book-stage">
+          <span class="book-ribbon">DE #1 Organic</span>
+          <div class="book-3d">
+            <img src="/assets/covers/mth-de-101.webp" alt="Matherätsel für Senioren, Band 1" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">DE · MTH-DE-101</div>
+            <h3>Matherätsel für Senioren, Band 1</h3>
+            <p>640 Rechenaufgaben · 30-Punkt-Großdruck · Vollständige Lösungen</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.de/dp/B0HJVZ78VD" target="_blank" rel="noopener">View on Amazon.de &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="de">
+        <div class="book-stage">
+          <span class="book-ribbon">DE #1 Organic</span>
+          <div class="book-3d">
+            <img src="/assets/covers/wpl-de-101.webp" alt="Anagramm-Rätsel für Senioren, Band 1" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">DE · WPL-DE-101</div>
+            <h3>Anagramm-Rätsel für Senioren, Band 1</h3>
+            <p>240 Worträtsel mit Hinweisen · 32-Punkt-Großdruck</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.de/dp/B0HJVGB3W1" target="_blank" rel="noopener">View on Amazon.de &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="de">
+        <div class="book-stage">
+          <span class="book-ribbon">Neu · Großdruck</span>
+          <div class="book-3d">
+            <img src="/assets/covers/var-de-102.webp" alt="Rätselbuch für Senioren (Gemischt)" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">DE · VAR-DE-102</div>
+            <h3>Rätselbuch für Senioren (Gemischt)</h3>
+            <p>Wortsuchrätsel &amp; Sudoku · 30-Punkt-Großdruck</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.de/dp/B0HV5H1X4D" target="_blank" rel="noopener">View on Amazon.de &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="fr">
+        <div class="book-stage">
+          <span class="book-ribbon">FR Bestseller</span>
+          <div class="book-3d">
+            <img src="/assets/covers/cwd-fr-101.webp" alt="Mots fléchés du quotidien" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">FR · CWD-FR-101</div>
+            <h3>Mots fléchés du quotidien</h3>
+            <p>100 grilles progressives · Gros caractères confortables</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.fr/dp/B0HSSH3DGH" target="_blank" rel="noopener">View on Amazon.fr &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="fr">
+        <div class="book-stage">
+          <span class="book-ribbon">FR · Grand Format</span>
+          <div class="book-3d">
+            <img src="/assets/covers/sud-fr-101.webp" alt="Sudoku pour Adultes : 90 Grilles" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">FR · SUD-FR-101</div>
+            <h3>Sudoku pour Adultes : 90 Grilles</h3>
+            <p>Grilles vérifiées à solution unique · Chiffres 28 pt</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.fr/dp/B0HHFW33Z2" target="_blank" rel="noopener">View on Amazon.fr &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="fr">
+        <div class="book-stage">
+          <span class="book-ribbon">Édition Québec</span>
+          <div class="book-3d">
+            <img src="/assets/covers/ws-ca-101.webp" alt="Mots cachés : Les animaux du Québec" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">CA · WS-CA-101</div>
+            <h3>Mots cachés : Les animaux du Québec</h3>
+            <p>36 grilles faune québécoise · 7–10 ans · Gros caractères</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.ca/dp/B0HV5KWKY2" target="_blank" rel="noopener">View on Amazon.ca &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="fr">
+        <div class="book-stage">
+          <span class="book-ribbon">CA Top Pick</span>
+          <div class="book-3d">
+            <img src="/assets/covers/ws-fr-102.webp" alt="Mots cachés pour enfants : 64 Grilles" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">CA · WS-FR-102</div>
+            <h3>Mots cachés pour enfants : 64 Grilles</h3>
+            <p>Grilles ludiques 30 pt · France &amp; Québec</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.ca/dp/B0HHFVH29B" target="_blank" rel="noopener">View on Amazon.ca &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="es">
+        <div class="book-stage">
+          <span class="book-ribbon">ES #1 Organic</span>
+          <div class="book-3d">
+            <img src="/assets/covers/var-es-102.webp" alt="Libro de Pasatiempos para Adolescentes" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">ES · VAR-ES-102</div>
+            <h3>Libro de Pasatiempos para Adolescentes</h3>
+            <p>84 juegos · Sopas de letras y sudokus en letra grande</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.es/dp/B0HJNFQZG4" target="_blank" rel="noopener">View on Amazon.es &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="it">
+        <div class="book-stage">
+          <span class="book-ribbon">IT Bestseller</span>
+          <div class="book-3d">
+            <img src="/assets/covers/sud-003-it.webp" alt="Sudoku per Adulti : 240 Schemi" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">IT · SUD-003-IT</div>
+            <h3>Sudoku per Adulti : 240 Schemi</h3>
+            <p>Dal facile all&#x27;esperto · Soluzione unica · Caratteri grandi</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.it/dp/B0HFGK1FC3" target="_blank" rel="noopener">View on Amazon.it &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="en">
+        <div class="book-stage">
+          <span class="book-ribbon">5.0★ Rated</span>
+          <div class="book-3d">
+            <img src="/assets/covers/ws-009.webp" alt="Large Print Word Search for Adults" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">US · WS-009</div>
+            <h3>Large Print Word Search for Adults</h3>
+            <p>100 relaxing puzzles in crisp, high-contrast 30-point print</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.com/dp/B0H75YBJ56" target="_blank" rel="noopener">View on Amazon.com &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="en">
+        <div class="book-stage">
+          <span class="book-ribbon">US Top 3</span>
+          <div class="book-3d">
+            <img src="/assets/covers/wpl-us-102.webp" alt="Large Print Anagram Puzzles for Seniors" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">US · WPL-US-102</div>
+            <h3>Large Print Anagram Puzzles for Seniors</h3>
+            <p>240 word scrambles with gentle clues · Clear large print</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.com/dp/B0HKSSP7H3" target="_blank" rel="noopener">View on Amazon.com &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card" data-lang="en">
+        <div class="book-stage">
+          <span class="book-ribbon">US #1 Organic</span>
+          <div class="book-3d">
+            <img src="/assets/covers/ldg-us-103.webp" alt="Personal &amp; Family Vital Records Log" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">US · LDG-US-103</div>
+            <h3>Personal &amp; Family Vital Records Log</h3>
+            <p>Clean large-print structured organizer · 8.5 × 11 in</p>
+          </div>
+          <a class="book-link" href="https://www.amazon.com/dp/B0HJ9YRKZG" target="_blank" rel="noopener">View on Amazon.com &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="upcoming">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">First Look · Winter 2027</div>
+        <h2 class="section-title">Upcoming Collector's Wave</h2>
+        <p class="section-lead">Four brand-new large-print volumes — featuring fresh bespoke illustrated covers and zero-overlap puzzles — arriving December 27 &amp; January 3.</p>
+      </div>
+    </div>
+    <div class="book-grid reveal">
+      
+      <article class="book-card">
+        <div class="book-stage">
+          <span class="book-ribbon book-ribbon-coming">Coming Dec 27 · DE</span>
+          <div class="book-3d">
+            <img src="/assets/covers/mth-de-103.webp" alt="Matherätsel für Senioren, Band 3" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">DE · MTH-DE-103</div>
+            <h3>Matherätsel für Senioren, Band 3</h3>
+            <p>640 neue Rechenaufgaben · 30-Punkt-Großdruck · Alle Lösungen</p>
+          </div>
+          <a class="book-link" href="/bonus/">Get Launch Notice in Puzzle Club &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card">
+        <div class="book-stage">
+          <span class="book-ribbon book-ribbon-coming">Coming Dec 27 · Québec</span>
+          <div class="book-3d">
+            <img src="/assets/covers/ws-ca-102.webp" alt="Mots cachés : Saisons &amp; Nature du Québec, Vol. 2" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">CA · WS-CA-102</div>
+            <h3>Mots cachés : Saisons &amp; Nature du Québec, Vol. 2</h3>
+            <p>80 grilles thématiques · 7–10 ans · Édition Québec</p>
+          </div>
+          <a class="book-link" href="/bonus/">Get Launch Notice in Puzzle Club &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card">
+        <div class="book-stage">
+          <span class="book-ribbon book-ribbon-coming">Coming Jan 3 · DE</span>
+          <div class="book-3d">
+            <img src="/assets/covers/wpl-de-103.webp" alt="Anagramm-Rätsel für Senioren, Band 3" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">DE · WPL-DE-103</div>
+            <h3>Anagramm-Rätsel für Senioren, Band 3</h3>
+            <p>240 neue Worträtsel · 32-Punkt-Großdruck · Mit Hinweisen</p>
+          </div>
+          <a class="book-link" href="/bonus/">Get Launch Notice in Puzzle Club &rarr;</a>
+        </div>
+      </article>
+      <article class="book-card">
+        <div class="book-stage">
+          <span class="book-ribbon book-ribbon-coming">Coming Jan 3 · FR / QC</span>
+          <div class="book-3d">
+            <img src="/assets/covers/cwd-fr-102.webp" alt="Mots Fléchés du Quotidien, Tome 2" loading="lazy" width="520" height="673">
+          </div>
+        </div>
+        <div class="book-body">
+          <div>
+            <div class="book-sku">FR · CWD-FR-102</div>
+            <h3>Mots Fléchés du Quotidien, Tome 2</h3>
+            <p>80 grilles inédites Force 1–2 · Vrais gros caractères</p>
+          </div>
+          <a class="book-link" href="/bonus/">Get Launch Notice in Puzzle Club &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-stone" id="craft">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Bookmaking Standards</div>
+        <h2 class="section-title">Inside Every Prymna Edition</h2>
+        <p class="section-lead">Designed like timeless stationery rather than disposable activity pads — every page is laid out for dignity, readability, and mathematical accuracy.</p>
+      </div>
+    </div>
+    <div class="bento-grid reveal">
+      <article class="bento-card bento-7">
+        <div class="bento-media">
+          <img src="/assets/img/craft_print_macro.webp" alt="Archival paper grain and crisp large-print grid lines" loading="lazy" width="1200" height="900">
+        </div>
+        <div class="bento-copy">
+          <h3>Machine-Verified Grids &amp; Generous Margins</h3>
+          <p>Every Sudoku is verified for a single logical solution, every crossword intersection is audited letter-by-letter, and every page opens cleanly with wide margins and full solutions in the back.</p>
+        </div>
+      </article>
+      <article class="bento-card bento-5">
+        <div class="bento-media">
+          <img src="/assets/img/collection_seniors_de.webp" alt="Sunlit European parlor with large-print book and reading glasses" loading="lazy" width="1200" height="900">
+        </div>
+        <div class="bento-copy">
+          <h3>Dignified Senior Clarity</h3>
+          <p>Warm editorial design made for adults and seniors who love sharp mental rituals — never childish, never clinical, and never squinting at tiny ink.</p>
+        </div>
+      </article>
+      <article class="bento-card bento-6">
+        <div class="bento-media">
+          <img src="/assets/img/collection_quebec_kids.webp" alt="Cozy sunlit autumn Québec table with sketchbook and colored pencils" loading="lazy" width="1200" height="900">
+        </div>
+        <div class="bento-copy">
+          <h3>Culturally Native Editions (Including Québec)</h3>
+          <p>Never crude auto-translations. From German compound-word anagrams to Québec wildlife and seasonal children's word searches, each edition is crafted natively for its readers.</p>
+        </div>
+      </article>
+      <article class="bento-card bento-6">
+        <div class="bento-media">
+          <img src="/assets/img/author_atelier.webp" alt="Mediterranean publisher desk with bound book proofs and brass lamp" loading="lazy" width="1200" height="900">
+        </div>
+        <div class="bento-copy">
+          <h3>Independent Press · Samuel J. Alexander</h3>
+          <p>Published independently in Europe with direct reader feedback shaping every new volume. Scan the honest-review QR inside any book or write to us directly at hello@prymna.com.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <h2 id="p-heading">Why Readers Choose Prymna Puzzles</h2>
-    <div class="pillars">
-      <div class="pillar"><strong>True Large Print</strong>Every puzzle grid and word bank is sized for relaxed, eye-friendly reading without squinting.</div>
-      <div class="pillar"><strong>Verified Solutions</strong>All Sudoku, word search, math, and crossword solutions are machine-verified and included in full.</div>
-      <div class="pillar"><strong>5 Native Languages</strong>Carefully edited editions in English, German, French (France &amp; Québec), Italian, and Spanish.</div>
-      <div class="pillar"><strong>Care Homes &amp; Schools</strong>Discounted multi-copy bulk orders (10–50+ books) available for senior residences and classrooms.</div>
+    <div class="bonus-band reveal">
+      <div class="bonus-copy">
+        <div class="kicker kicker-gold">Prymna Puzzle Club · 100% Free</div>
+        <h2 id="bn-title">Download Your Free 20-Puzzle Collector's Bonus Pack</h2>
+        <p id="bn-sub">Print 23 razor-sharp large-print pages at home today — a curated sampler spanning all 7 puzzle types we publish, complete with full visual answer keys.</p>
+        <div class="type-pills">
+          <span class="type-pill">3 Sudokus</span>
+          <span class="type-pill">3 Crosswords</span>
+          <span class="type-pill">3 Wide-Path Mazes</span>
+          <span class="type-pill">3 Mental Math Sets</span>
+          <span class="type-pill">3 Anagrams (EN/DE/FR)</span>
+          <span class="type-pill">2 Number Searches</span>
+          <span class="type-pill">3 Word Searches</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-orange" href="/assets/Prymna_Puzzles_Free_20_Bonus_Pack.pdf" download>Download 20-Puzzle PDF Now</a>
+          <a class="btn btn-glass" href="/bonus/">Join Puzzle Club &rarr;</a>
+        </div>
+      </div>
+      <div class="bonus-photo">
+        <img src="/assets/img/bonus_pack_flatlay.webp" alt="Freshly printed cream puzzle sheets clipped with antique brass beside chamomile tea" loading="lazy" width="1200" height="900">
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="books" style="padding-top:12px;">
+<section class="section" style="padding-top:0;">
   <div class="wrap">
-    <h2>Featured Large-Print Editions</h2>
-    <p class="section-lead">Explore popular titles across Amazon.de, Amazon.fr, Amazon.ca, Amazon.com, Amazon.es, Amazon.it, and Amazon.co.uk.</p>
-    <div class="grid-3">
-      
-      <article class="card">
-        <div>
-          <span class="badge">DE · MTH-DE-101</span>
-          <h3>Matherätsel für Senioren, Band 1</h3>
-          <p>640 Rechenaufgaben · 30-Punkt-Großdruck · DE #1</p>
+    <div class="inst-banner reveal">
+      <img src="/assets/img/institutions_care_homes.webp" alt="Sunlit European residential library lounge with stacks of linen puzzle books" loading="lazy" width="1800" height="1012">
+      <div class="inst-scrim" aria-hidden="true"></div>
+      <div class="inst-content">
+        <div class="kicker kicker-gold">Publisher-Direct Bulk Supply</div>
+        <h2 id="in-title">Ordering for a Care Home, Seniorenheim, EHPAD, Library, or School?</h2>
+        <p id="in-sub">We supply activity directors, libraries, and teachers with 10 to 100+ mixed copies of our large-print books at direct institutional rates across Europe and North America.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="/bulk/">Institutions (EN)</a>
+          <a class="btn btn-glass" href="/de/einrichtungen/">Seniorenheime (DE)</a>
+          <a class="btn btn-glass" href="/fr/etablissements/">Établissements &amp; Écoles (FR / QC)</a>
         </div>
-        <a class="card-link" href="https://www.amazon.de/dp/B0HJVZ78VD" target="_blank" rel="noopener">View on Amazon.de &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">DE · WPL-DE-101</span>
-          <h3>Anagramm-Rätsel für Senioren, Band 1</h3>
-          <p>240 Worträtsel · 32-Punkt-Großdruck · DE #1</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.de/dp/B0HJVGB3W1" target="_blank" rel="noopener">View on Amazon.de &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">DE · VAR-DE-102</span>
-          <h3>Rätselbuch für Senioren (Gemischt)</h3>
-          <p>Wortsuchrätsel &amp; Sudoku · 30-Punkt-Großdruck</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.de/dp/B0HV5H1X4D" target="_blank" rel="noopener">View on Amazon.de &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">FR · CWD-FR-101</span>
-          <h3>Mots fléchés du quotidien</h3>
-          <p>100 grilles progressives · Gros caractères</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.fr/dp/B0HSSH3DGH" target="_blank" rel="noopener">View on Amazon.fr &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">FR · SUD-FR-101</span>
-          <h3>Sudoku grand format</h3>
-          <p>Grilles vérifiées à solution unique · Gros caractères</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.fr/dp/B0HHFW33Z2" target="_blank" rel="noopener">View on Amazon.fr &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">CA · WS-CA-101</span>
-          <h3>Mots cachés : les animaux du Québec</h3>
-          <p>36 grilles thématiques · 7–10 ans · Édition Québec</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.ca/dp/B0HV5KWKY2" target="_blank" rel="noopener">View on Amazon.ca &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">CA · WS-FR-102</span>
-          <h3>Mots cachés pour enfants</h3>
-          <p>Grilles ludiques grand format · FR &amp; Québec</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.ca/dp/B0HHFVH29B" target="_blank" rel="noopener">View on Amazon.ca &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">ES · VAR-ES-102</span>
-          <h3>Libro de Pasatiempos para Adolescentes</h3>
-          <p>84 juegos · Sopas de letras y sudokus · ES #1</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.es/dp/B0HJNFQZG4" target="_blank" rel="noopener">View on Amazon.es &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">IT · SUD-003-IT</span>
-          <h3>Sudoku a caratteri grandi</h3>
-          <p>Griglie progressive a soluzione unica · Grande formato</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.it/dp/B0HFGK1FC3" target="_blank" rel="noopener">View on Amazon.it &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">US · WS-009</span>
-          <h3>Large Print Word Search for Adults</h3>
-          <p>100 relaxing puzzles in real 30-point print</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.com/dp/B0H75YBJ56" target="_blank" rel="noopener">View on Amazon.com &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">US · WPL-US-102</span>
-          <h3>Large Print Anagram Puzzles for Seniors</h3>
-          <p>240 word scrambles · Clear large print</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.com/dp/B0HKSSP7H3" target="_blank" rel="noopener">View on Amazon.com &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <span class="badge">US · LDG-US-103</span>
-          <h3>Workplace Incident &amp; Safety Log Book</h3>
-          <p>Clean structured forms · 8.5×11 in</p>
-        </div>
-        <a class="card-link" href="https://www.amazon.com/dp/B0HJ9YRKZG" target="_blank" rel="noopener">View on Amazon.com &rarr;</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:12px;">
-  <div class="wrap">
-    <div class="highlight-box">
-      <h2 style="margin-top:0;">Ordering for a Senior Residence, EHPAD, Seniorenheim, or School?</h2>
-      <p>We supply activity coordinators, libraries, and teachers with 10 to 100+ copies of our large-print books at publisher-direct institutional pricing.</p>
-      <div class="cta-row">
-        <a class="btn btn-navy" href="/bulk/">Institutional Orders (EN)</a>
-        <a class="btn btn-navy" href="/de/einrichtungen/">Seniorenheime (DE)</a>
-        <a class="btn btn-navy" href="/fr/etablissements/">Établissements &amp; Écoles (FR / QC)</a>
       </div>
     </div>
   </div>
@@ -180,49 +600,255 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p style="margin:0 0 12px;"><strong>Prymna Puzzles</strong> · Imprint of Samuel J. Alexander · Large-Print Puzzle Books (EN · DE · FR · IT · ES)</p>
-    <p style="margin:0 0 12px;">
-      <a href="/">Home</a>
-      <a href="/bonus/">Free 15-Puzzle Bonus Pack</a>
-      <a href="/bulk/">Bulk &amp; Institutions (EN)</a>
-      <a href="/de/einrichtungen/">Seniorenheime (DE)</a>
-      <a href="/fr/etablissements/">Établissements (FR/QC)</a>
-      <a href="/impressum/">Impressum (§ 5 DDG / EU GPSR)</a>
-      <a href="/privacy/">Privacy</a>
-    </p>
-    <p style="margin:0; font-size:0.84rem; color:#94A3B8;">Contact: <a href="mailto:hello@prymna.com" style="color:#E2E8F0;">hello@prymna.com</a> · Zero cookies · Zero third-party ad trackers · © 2026 Prymna Puzzles</p>
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src="/assets/logo-white.svg" alt="Prymna Puzzles">
+        <p style="margin:0 0 12px; font-size:0.92rem; line-height:1.65;">Independent European large-print publishing house founded by Samuel J. Alexander. Crafted for effortless clarity, screen-free calm, and verified puzzle quality across five languages.</p>
+        <p style="margin:0; font-size:0.86rem; color:#F6CE7F;">EN · DE · FR / QC · IT · ES</p>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <a href="/#books">Featured Editions</a>
+        <a href="/#upcoming">Winter 2027 Collector's Wave</a>
+        <a href="/#try-it">Interactive Print Sampler</a>
+        <a href="https://www.amazon.com/author/samueljalexander" target="_blank" rel="noopener">Amazon Author Page ↗</a>
+      </div>
+      <div class="footer-col">
+        <h4>Readers &amp; Institutions</h4>
+        <a href="/bonus/">Free 20-Puzzle Bonus PDF</a>
+        <a href="/bulk/">Care Homes &amp; Schools (EN)</a>
+        <a href="/de/einrichtungen/">Seniorenheime (DE)</a>
+        <a href="/fr/etablissements/">Établissements &amp; Écoles (FR/QC)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Trust &amp; Legal</h4>
+        <a href="/impressum/">Impressum (§ 5 DDG / GPSR)</a>
+        <a href="/privacy/">Privacy Policy (Zero Cookies)</a>
+        <a href="mailto:hello@prymna.com">hello@prymna.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Prymna Puzzles · Imprint of Samuel J. Alexander</span>
+      <span>100% Self-Hosted Fonts · Zero Cookies · Zero Third-Party Trackers (DSGVO)</span>
+    </div>
   </div>
 </footer>
 <script>
+(function() {
+  const lpBtn = document.getElementById('lpToggle');
+  if (lpBtn) {
+    lpBtn.addEventListener('click', () => {
+      const on = document.documentElement.classList.toggle('large-print');
+      lpBtn.setAttribute('aria-pressed', String(on));
+      lpBtn.textContent = on ? 'A+ Large Print: ON' : 'A+ Large Print';
+    });
+  }
+  const mb = document.getElementById('menuBtn');
+  const dr = document.getElementById('mobileDrawer');
+  if (mb && dr) {
+    mb.addEventListener('click', () => {
+      const open = dr.classList.toggle('open');
+      mb.setAttribute('aria-expanded', String(open));
+    });
+    dr.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      dr.classList.remove('open');
+      mb.setAttribute('aria-expanded', 'false');
+    }));
+  }
+  const revs = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revs.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    revs.forEach(el => io.observe(el));
+  } else {
+    revs.forEach(el => el.classList.add('in'));
+  }
+})();
+</script>
+<script>
 const T = {
-  en: ["Genuine Large-Print Puzzle Books — Crafted for Comfort & Clarity.",
-       "Screen-free word searches, Sudoku, crosswords, math puzzles, and anagrams by Samuel J. Alexander. Verified unique solutions, crisp high-contrast large print, and comfortable margins.",
-       "Download Free 15-Puzzle Bonus Pack (PDF)",
-       "+ Follow Samuel J. Alexander on Amazon"],
-  de: ["Echte Großdruck-Rätselbücher — Augenfreundlich & Klar Gestaltet.",
-       "Entspannter Rätselspaß abseits von Bildschirmen von Samuel J. Alexander: Matherätsel, Anagramme, Zahlensuche, Sudoku und Wortsuchrätsel mit allen Lösungen im Anhang.",
-       "Kostenloses 15-Rätsel-Bonuspaket (PDF) herunterladen",
-       "+ Samuel J. Alexander auf Amazon folgen"],
-  fr: ["Cahiers de Jeux en Vrais Gros Caractères — Confort & Lisibilité.",
-       "Mots fléchés, mots cachés (France & Québec), sudoku et cahiers variés par Samuel J. Alexander. Grilles vérifiées, écriture claire et solutions complètes incluses.",
-       "Télécharger le Pack Bonus Gratuit de 15 Grilles (PDF)",
-       "+ Suivre Samuel J. Alexander sur Amazon"],
-  it: ["Libri di Enigmistica a Caratteri Grandi — Chiari e Rilassanti.",
-       "Sudoku a soluzione unica, parole intrecciate e labirinti firmati Samuel J. Alexander. Grande formato 21,6×27,9 cm, stampa nitida e soluzioni complete incluse.",
-       "Scarica il Pacchetto Bonus Gratuito di 15 Giochi (PDF)",
-       "+ Segui Samuel J. Alexander su Amazon"],
-  es: ["Libros de Pasatiempos en Letra Grande — Comodidad y Claridad.",
-       "Sopas de letras, sudokus verificados de solución única y pasatiempos variados por Samuel J. Alexander. Gran formato y soluciones completas incluidas.",
-       "Descargar Pack Gratuito de 15 Pasatiempos (PDF)",
-       "+ Seguir a Samuel J. Alexander en Amazon"]
+  en: {
+    kicker: "Prymna Puzzles · Independent Large-Print Press",
+    title: "Genuine Large-Print <em>Puzzle Books</em> — Crafted for Quiet Clarity.",
+    sub: "Screen-free word searches, Sudoku, crosswords, wide-path mazes, mental math, and anagrams by Samuel J. Alexander. Every grid is machine-verified for unique solutions and printed in crisp 30–36pt comfort.",
+    cta1: "Download Free 20-Puzzle Pack (PDF)",
+    cta2: "+ Follow Samuel J. Alexander",
+    libTitle: "Featured Large-Print Editions",
+    libLead: "Real covers from our highest-ranked editions across Amazon.de, Amazon.fr, Amazon.ca, Amazon.es, Amazon.it, and Amazon.com.",
+    bnTitle: "Download Your Free 20-Puzzle Collector's Bonus Pack",
+    bnSub: "Print 23 razor-sharp large-print pages at home today — a curated sampler spanning all 7 puzzle types we publish, complete with full visual answer keys.",
+    inTitle: "Ordering for a Care Home, Seniorenheim, EHPAD, Library, or School?",
+    inSub: "We supply activity directors, libraries, and teachers with 10 to 100+ mixed copies of our large-print books at direct institutional rates across Europe and North America."
+  },
+  de: {
+    kicker: "Prymna Puzzles · Unabhängiger Großdruck-Verlag",
+    title: "Echte <em>Großdruck-Rätselbücher</em> — Augenfreundlich &amp; Klar Gestaltet.",
+    sub: "Entspannter Rätselspaß abseits von Bildschirmen von Samuel J. Alexander: Matherätsel, Anagramme, Kreuzworträtsel, Labyrinthe, Zahlensuche, Sudoku und Wortsuchrätsel mit allen Lösungen im Anhang.",
+    cta1: "Kostenloses 20-Rätsel-Paket (PDF) laden",
+    cta2: "+ Samuel J. Alexander auf Amazon folgen",
+    libTitle: "Beliebte Großdruck-Ausgaben",
+    libLead: "Unsere erfolgreichsten Reihen auf Amazon.de, Amazon.fr, Amazon.ca, Amazon.es, Amazon.it und Amazon.com.",
+    bnTitle: "Kostenloses 20-Rätsel-Bonuspaket (7 Rätselarten)",
+    bnSub: "Drucken Sie sofort 23 gestochen scharfe Großdruck-Seiten aus — Sudoku, Kreuzworträtsel, Labyrinthe, Kopfrechnen, Anagramme, Zahlensuche &amp; Wortsuchrätsel mit allen Lösungen.",
+    inTitle: "Sammelbestellung für Seniorenheim, Tagespflege oder Bibliothek?",
+    inSub: "Wir liefern 10 bis 100+ gemischte Großdruck-Rätselbücher direkt zu günstigen Einrichtungskonditionen — inklusive kostenloser PDF-Leseprobe."
+  },
+  fr: {
+    kicker: "Prymna Puzzles · Maison d'Édition Gros Caractères",
+    title: "Cahiers de Jeux en <em>Vrais Gros Caractères</em> — Confort &amp; Lisibilité.",
+    sub: "Mots fléchés, mots cachés (France &amp; Québec), sudoku, labyrinthes, calcul mental et anagrammes par Samuel J. Alexander. Grilles vérifiées, écriture claire et solutions complètes incluses.",
+    cta1: "Télécharger le Pack Gratuit 20 Jeux (PDF)",
+    cta2: "+ Suivre Samuel J. Alexander sur Amazon",
+    libTitle: "Nos Éditions Phares en Gros Caractères",
+    libLead: "Découvrez nos cahiers les mieux classés sur Amazon.fr, Amazon.ca (Québec), Amazon.de, Amazon.es, Amazon.it et Amazon.com.",
+    bnTitle: "Téléchargez votre Pack Collector Gratuit de 20 Jeux",
+    bnSub: "23 pages imprimables en vrais gros caractères réunissant nos 7 familles de jeux (Sudoku, Mots croisés, Labyrinthes, Calcul, Anagrammes, Chiffres &amp; Mots cachés) avec solutions.",
+    inTitle: "Commande groupée pour EHPAD, résidence ou école au Québec ?",
+    inSub: "Tarifs éditeur dès 10 exemplaires (10 à 100+ cahiers panachés) pour animateurs, bibliothèques et enseignants en France et au Québec."
+  },
+  it: {
+    kicker: "Prymna Puzzles · Edizioni a Caratteri Grandi",
+    title: "Libri di Enigmistica a <em>Caratteri Grandi</em> — Chiari e Rilassanti.",
+    sub: "Sudoku a soluzione unica, cruciverba, labirinti, calcolo mentale e parole intrecciate firmati Samuel J. Alexander. Grande formato nitido con soluzioni complete incluse.",
+    cta1: "Scarica Gratis il Pack 20 Giochi (PDF)",
+    cta2: "+ Segui Samuel J. Alexander su Amazon",
+    libTitle: "Edizioni in Evidenza a Caratteri Grandi",
+    libLead: "Le nostre copertine originali su Amazon.it, Amazon.de, Amazon.fr, Amazon.ca, Amazon.es e Amazon.com.",
+    bnTitle: "Scarica il Pacchetto Bonus Gratuito di 20 Giochi",
+    bnSub: "23 pagine stampabili a caratteri grandi con tutti i 7 tipi di giochi che pubblichiamo — Sudoku, Cruciverba, Labirinti, Calcolo, Anagrammi, Numeri e Parole Intrecciate.",
+    inTitle: "Ordini multipli per RSA, centri anziani, biblioteche o scuole?",
+    inSub: "Forniamo pacchetti da 10 a 100+ volumi a tariffe dirette per strutture, biblioteche e associazioni."
+  },
+  es: {
+    kicker: "Prymna Puzzles · Editorial en Letra Grande",
+    title: "Libros de Pasatiempos en <em>Letra Grande</em> — Comodidad y Claridad.",
+    sub: "Sopas de letras, sudokus verificados de solución única, crucigramas, laberintos y pasatiempos variados por Samuel J. Alexander. Gran formato y soluciones completas incluidas.",
+    cta1: "Descargar Pack Gratis 20 Pasatiempos (PDF)",
+    cta2: "+ Seguir a Samuel J. Alexander en Amazon",
+    libTitle: "Ediciones Destacadas en Letra Grande",
+    libLead: "Explora nuestras ediciones más valoradas en Amazon.es, Amazon.de, Amazon.fr, Amazon.ca, Amazon.it y Amazon.com.",
+    bnTitle: "Descarga Gratis el Pack Coleccionista de 20 Pasatiempos",
+    bnSub: "23 páginas imprimibles en letra grande con nuestros 7 formatos estrella (Sudoku, Crucigramas, Laberintos, Cálculo, Anagramas, Números y Sopas de Letras) con soluciones.",
+    inTitle: "¿Pedidos para residencias, bibliotecas o colegios?",
+    inSub: "Suministramos lotes de 10 a 100+ libros a precios directos de editorial para centros de mayores, bibliotecas y escuelas."
+  }
 };
+
 function setLang(l) {
   const d = T[l] || T.en;
-  document.getElementById('h-title').textContent = d[0];
-  document.getElementById('h-sub').textContent = d[1];
-  document.getElementById('h-cta1').textContent = d[2];
-  document.getElementById('h-cta2').textContent = d[3];
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase().startsWith(l)));
+  document.getElementById('h-kicker').textContent = d.kicker;
+  document.getElementById('h-title').innerHTML = d.title;
+  document.getElementById('h-sub').textContent = d.sub;
+  document.getElementById('h-cta1').textContent = d.cta1;
+  document.getElementById('h-cta2').textContent = d.cta2;
+  document.getElementById('lib-title').textContent = d.libTitle;
+  document.getElementById('lib-lead').textContent = d.libLead;
+  document.getElementById('bn-title').textContent = d.bnTitle;
+  document.getElementById('bn-sub').textContent = d.bnSub;
+  document.getElementById('in-title').textContent = d.inTitle;
+  document.getElementById('in-sub').textContent = d.inSub;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    const code = b.textContent.trim().toLowerCase().slice(0, 2);
+    b.classList.toggle('active', code === l);
+  });
+}
+
+function filterBooks(lang, btn) {
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#bookGrid .book-card').forEach(card => {
+    const show = (lang === 'all') || (card.dataset.lang === lang);
+    card.classList.toggle('hidden', !show);
+  });
+}
+
+function switchStudio(id, btn) {
+  document.querySelectorAll('.studio-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.studio-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('pane-' + id).classList.add('active');
+}
+
+// Live Mini Word Search logic
+const WS_TARGETS = {
+  SUN:  ['0-0','0-1','0-2'],
+  BOOK: ['1-0','2-0','3-0','4-0'],
+  CALM: ['2-2','2-3','2-4','2-5'],
+  TEA:  ['5-1','5-2','5-3']
+};
+const wsPicked = new Set();
+const wsFound = new Set();
+
+function updateWS() {
+  for (const [word, cells] of Object.entries(WS_TARGETS)) {
+    if (!wsFound.has(word) && cells.every(rc => wsPicked.has(rc))) {
+      wsFound.add(word);
+      cells.forEach(rc => {
+        const el = document.querySelector(`.ws-cell[data-rc="${rc}"]`);
+        if (el) { el.classList.remove('picked'); el.classList.add('solved'); }
+      });
+      const pill = document.querySelector(`.ws-word[data-w="${word}"]`);
+      if (pill) pill.classList.add('found');
+    }
+  }
+  const st = document.getElementById('wsStatus');
+  if (wsFound.size === 4) {
+    st.textContent = "All 4 words found! Ready for all 20 full-size printable puzzles?";
+  } else if (wsFound.size > 0) {
+    st.textContent = `${wsFound.size} of 4 words found — keep going!`;
+  } else {
+    st.textContent = "";
+  }
+}
+
+document.querySelectorAll('.ws-cell').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.classList.contains('solved')) return;
+    const rc = btn.dataset.rc;
+    if (wsPicked.has(rc)) { wsPicked.delete(rc); btn.classList.remove('picked'); }
+    else { wsPicked.add(rc); btn.classList.add('picked'); }
+    updateWS();
+  });
+});
+
+document.querySelectorAll('.ws-word').forEach(pill => {
+  pill.addEventListener('click', () => {
+    const w = pill.dataset.w;
+    if (wsFound.has(w)) return;
+    const first = WS_TARGETS[w][0];
+    wsPicked.add(first);
+    const el = document.querySelector(`.ws-cell[data-rc="${first}"]`);
+    if (el) el.classList.add('picked');
+    document.getElementById('wsStatus').textContent = `Hint: "${w}" starts at the highlighted letter!`;
+  });
+});
+
+function resetWS() {
+  wsPicked.clear();
+  wsFound.clear();
+  document.querySelectorAll('.ws-cell').forEach(c => c.classList.remove('picked', 'solved'));
+  document.querySelectorAll('.ws-word').forEach(p => p.classList.remove('found'));
+  document.getElementById('wsStatus').textContent = "";
+}
+
+// Clarity Slider logic
+const cRange = document.getElementById('clarityRange');
+if (cRange) {
+  cRange.addEventListener('input', () => {
+    const pt = Number(cRange.value);
+    document.getElementById('claritySample').style.fontSize = pt + 'px';
+    document.getElementById('clarityVal').textContent = pt + ' pt';
+    const b = document.getElementById('clarityBadge');
+    if (pt <= 14) { b.textContent = "CRAMPED POCKET BOOK · HARD ON EYES"; b.style.color = "#B91C1C"; }
+    else if (pt <= 22) { b.textContent = "MEDIUM PRINT · STILL SMALL"; b.style.color = "#B45309"; }
+    else { b.textContent = `PRYMNA STANDARD · ${pt} PT COMFORT`; b.style.color = "#2D5A43"; }
+  });
+}
+
+function checkMath(btn, isRight) {
+  btn.parentElement.querySelectorAll('.math-opt').forEach(b => b.classList.remove('ok', 'no'));
+  btn.classList.add(isRight ? 'ok' : 'no');
 }
 </script>
 </body>
