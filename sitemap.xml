@@ -1,10 +1,197 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://prymna.com/</loc></url>
-  <url><loc>https://prymna.com/bonus/</loc></url>
-  <url><loc>https://prymna.com/bulk/</loc></url>
-  <url><loc>https://prymna.com/de/einrichtungen/</loc></url>
-  <url><loc>https://prymna.com/fr/etablissements/</loc></url>
+  <url>
+    <loc>https://prymna.com/bonus/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/bonus/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/bulk/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bulk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prymna.com/bulk/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://prymna.com/de/einrichtungen/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/etablissements/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/de/einrichtungen/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bulk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prymna.com/bulk/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://prymna.com/de/einrichtungen/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/etablissements/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/fr/etablissements/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bulk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://prymna.com/bulk/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://prymna.com/de/einrichtungen/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/etablissements/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/de/bonus/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/bonus/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/fr/bonus/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/bonus/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/it/bonus/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/bonus/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/es/bonus/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/bonus/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/bonus/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/printables/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/kostenlose-raetsel-senioren/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/jeux-gratuits-gros-caracteres/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr-ca/mots-caches-enfants-quebec/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/sudoku-caratteri-grandi-stampare/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/sudoku-letra-grande-imprimir/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/de/kostenlose-raetsel-senioren/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/kostenlose-raetsel-senioren/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/jeux-gratuits-gros-caracteres/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr-ca/mots-caches-enfants-quebec/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/sudoku-caratteri-grandi-stampare/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/sudoku-letra-grande-imprimir/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/de/matheraetsel-senioren-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/matheraetsel-senioren-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/de/matheraetsel-senioren-pdf/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/de/anagramme-senioren-pdf/</loc>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/anagramme-senioren-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/de/anagramme-senioren-pdf/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/de/sudoku-grossdruck-ausdrucken/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/large-print-sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/large-print-sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/sudoku-grossdruck-ausdrucken/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/sudoku-gros-caracteres-imprimer/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/sudoku-caratteri-grandi-stampare/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/sudoku-letra-grande-imprimir/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/fr/jeux-gratuits-gros-caracteres/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/kostenlose-raetsel-senioren/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/jeux-gratuits-gros-caracteres/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr-ca/mots-caches-enfants-quebec/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/sudoku-caratteri-grandi-stampare/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/sudoku-letra-grande-imprimir/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/fr/mots-fleches-gratuits-imprimer/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/mots-fleches-gratuits-imprimer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/fr/mots-fleches-gratuits-imprimer/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/fr-ca/mots-caches-enfants-quebec/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/kostenlose-raetsel-senioren/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/jeux-gratuits-gros-caracteres/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr-ca/mots-caches-enfants-quebec/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/sudoku-caratteri-grandi-stampare/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/sudoku-letra-grande-imprimir/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/fr/sudoku-gros-caracteres-imprimer/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/large-print-sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/large-print-sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/sudoku-grossdruck-ausdrucken/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/sudoku-gros-caracteres-imprimer/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/sudoku-caratteri-grandi-stampare/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/sudoku-letra-grande-imprimir/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/it/sudoku-caratteri-grandi-stampare/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/large-print-sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/large-print-sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/sudoku-grossdruck-ausdrucken/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/sudoku-gros-caracteres-imprimer/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/sudoku-caratteri-grandi-stampare/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/sudoku-letra-grande-imprimir/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/es/sudoku-letra-grande-imprimir/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/large-print-sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/large-print-sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/sudoku-grossdruck-ausdrucken/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/sudoku-gros-caracteres-imprimer/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/sudoku-caratteri-grandi-stampare/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/sudoku-letra-grande-imprimir/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/printables/large-print-word-search/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/large-print-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/large-print-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/kostenlose-raetsel-senioren/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/jeux-gratuits-gros-caracteres/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr-ca/mots-caches-enfants-quebec/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/printables/large-print-sudoku/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/large-print-sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/large-print-sudoku/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/sudoku-grossdruck-ausdrucken/"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/sudoku-gros-caracteres-imprimer/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/sudoku-caratteri-grandi-stampare/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/sudoku-letra-grande-imprimir/"/>
+  </url>
+  <url><loc>https://prymna.com/journal/</loc></url>
+  <url><loc>https://prymna.com/fr-ca/journal/apres-rapport-ecrans-quebec-activites-sans-tablette/</loc></url>
+  <url><loc>https://prymna.com/de/journal/beschaeftigung-senioren-ohne-bildschirm/</loc></url>
+  <url><loc>https://prymna.com/journal/anti-brain-rot-nightstand/</loc></url>
+  <url><loc>https://prymna.com/de/journal/kopfrechnen-wortraetsel-senioren-grossdruck/</loc></url>
+  <url><loc>https://prymna.com/journal/how-to-choose-real-large-print-puzzle-book/</loc></url>
+  <url><loc>https://prymna.com/journal/pencil-on-paper-vs-puzzle-apps/</loc></url>
+  <url><loc>https://prymna.com/de/journal/72-stunden-ohne-smartphone-heidelberger-studie/</loc></url>
+  <url><loc>https://prymna.com/fr/journal/pourriture-cerebrale-retour-mots-fleches-papier/</loc></url>
+  <url><loc>https://prymna.com/play/</loc></url>
+  <url><loc>https://prymna.com/play/archive/</loc></url>
   <url><loc>https://prymna.com/impressum/</loc></url>
   <url><loc>https://prymna.com/privacy/</loc></url>
 </urlset>

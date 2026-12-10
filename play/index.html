@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily 60-Second Large-Print Mini-Puzzle · Prymna Puzzles</title>
+  <meta name="description" content="Play our free zero-cookie daily 6×6 large-print word puzzle with local streak counter, shareable emoji grid, and instant printable PDF sheets.">
+  <link rel="canonical" href="https://prymna.com/play/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Prymna Puzzles">
+  <meta property="og:title" content="Daily 60-Second Large-Print Mini-Puzzle · Prymna Puzzles">
+  <meta property="og:description" content="Play our free zero-cookie daily 6×6 large-print word puzzle with local streak counter, shareable emoji grid, and instant printable PDF sheets.">
+  <meta property="og:url" content="https://prymna.com/play/">
+  <meta property="og:image" content="https://prymna.com/assets/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daily 60-Second Large-Print Mini-Puzzle · Prymna Puzzles">
+  <meta name="twitter:description" content="Play our free zero-cookie daily 6×6 large-print word puzzle with local streak counter, shareable emoji grid, and instant printable PDF sheets.">
+  <meta name="twitter:image" content="https://prymna.com/assets/og-card.jpg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Prymna Daily 60-Second Analog Warm-Up", "url": "https://prymna.com/play/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Prymna Puzzles"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://prymna.com/"}, {"@type": "ListItem", "position": 2, "name": "Daily Play", "item": "https://prymna.com/play/"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Prymna Puzzles Home">
+      <img src="/assets/logo-color.svg" alt="Prymna Puzzles">
+    </a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="/#books" data-i18n="nav_books">Library</a>
+      <a href="/printables/" data-i18n="nav_printables">Free Printables</a>
+      <a href="/journal/" data-i18n="nav_journal">Journal</a>
+      <a href="/play/" data-i18n="nav_try">Daily Play</a>
+      <a href="/bulk/" data-i18n="nav_bulk">Care Homes</a>
+    </nav>
+    <div class="header-controls">
+      <button class="a11y-btn" id="lpToggle" type="button" aria-pressed="false" title="Toggle Large-Print reading mode">A+ Large Print</button>
+      <a class="nav-cta" href="/bonus/" data-i18n="nav_bonus">Free 20-Puzzle PDF</a>
+      <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="/#books">Library</a>
+    <a href="/printables/">Free Printable Puzzles (12 PDFs)</a>
+    <a href="/journal/">Editorial Journal (Science &amp; Guides)</a>
+    <a href="/play/">Daily 60-Second Mini-Puzzle</a>
+    <a href="/bonus/">Free 20-Puzzle Bonus Pack (PDF)</a>
+    <a href="/bulk/">Care Homes &amp; Schools (EN)</a>
+    <a href="/de/einrichtungen/">Seniorenheime § 43b (DE)</a>
+    <a href="/fr/etablissements/">Établissements &amp; EHPAD (FR / QC)</a>
+    <a href="/impressum/">Impressum</a>
+    <a href="/privacy/">Privacy</a>
+  </div>
+</header>
+
+<section class="sub-hero">
+  <div class="sub-hero-bg" style="background-image:url('/assets/img/craft_print_macro.webp');" aria-hidden="true"></div>
+  <div class="sub-hero-scrim" aria-hidden="true"></div>
+  <div class="wrap sub-hero-inner">
+    <div class="kicker kicker-gold">Zero Cookies · 100% Browser-Local Streak · 60-Second Analog Warm-Up</div>
+    <h1>Daily 60-Second Large-Print Warm-Up</h1>
+    <p>Play one calm 6×6 word puzzle in crisp high-contrast type — then print the full large-print PDF sheet and step away from your screen. Your streak stays strictly on your own device (zero cookies, zero accounts).</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="studio-shell">
+      <div class="play-topbar">
+        <div>
+          <div class="kicker" id="playLangKicker" style="margin-bottom:4px;">DAILY WARM-UP</div>
+          <h2 id="playTitle" style="margin:0; font-size:1.45rem; color:var(--navy);">Loading Puzzle…</h2>
+        </div>
+        <div class="streak-bar">
+          <span class="streak-pill" id="streakBadge">🔥 Streak: 0</span>
+          <a class="a11y-btn" href="/play/archive/">Archive (7 Puzzles)</a>
+        </div>
+      </div>
+
+      <div class="studio-pane active" style="display:grid;">
+        <div>
+          <div class="ws-grid" id="playGrid" role="group" aria-label="Daily 6 by 6 word puzzle"></div>
+        </div>
+        <div>
+          <p style="color:var(--muted); margin-top:0;">Tap letters to highlight each hidden word. Stuck? Tap any word pill below for a gentle starting-letter hint.</p>
+          <div class="ws-words" id="playWords"></div>
+          <div id="playStatus" style="margin-top:16px; min-height:24px; font-weight:700; color:var(--sage);"></div>
+          <div class="cta-row" style="margin-top:20px;">
+            <button type="button" class="btn btn-navy" id="copyShareBtn" onclick="copyDailyShare()" style="padding:10px 18px; font-size:0.88rem;">Copy Result Grid</button>
+            <button type="button" class="a11y-btn" onclick="resetDaily()">Reset</button>
+            <a class="btn btn-orange" id="printPdfBtn" href="/assets/printables/en-large-print-word-search.pdf" download style="padding:10px 18px; font-size:0.88rem;">Print Large-Print PDF</a>
+          </div>
+          <div id="shareFeedback" style="margin-top:10px; font-size:0.86rem; color:var(--muted);"></div>
+          <div class="notice" style="margin-top:22px;">
+            <strong>Ready to go fully screen-free?</strong> Grab all <a href="/bonus/">20 large-print puzzles (7 formats · 23 pages PDF)</a> for your nightstand or coffee table.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src="/assets/logo-white.svg" alt="Prymna Puzzles">
+        <p style="margin:0 0 12px; font-size:0.92rem; line-height:1.65;">Independent European large-print publishing house founded by Samuel J. Alexander. Crafted for effortless clarity, screen-free calm, and verified puzzle quality across five languages.</p>
+        <p style="margin:0; font-size:0.86rem; color:#F6CE7F;">EN · DE · FR / QC · IT · ES</p>
+      </div>
+      <div class="footer-col">
+        <h4>Collections &amp; Printables</h4>
+        <a href="/#books">Featured Editions</a>
+        <a href="/printables/">Free Printable Puzzles (5 Languages)</a>
+        <a href="/journal/">Editorial Journal</a>
+        <a href="/play/">Daily 60-Second Warm-Up</a>
+        <a href="https://www.amazon.com/author/samueljalexander" target="_blank" rel="noopener">Amazon Author Page ↗</a>
+      </div>
+      <div class="footer-col">
+        <h4>Readers &amp; Institutions</h4>
+        <a href="/bonus/">Free 20-Puzzle Bonus PDF</a>
+        <a href="/bulk/">Care Homes &amp; Schools (EN)</a>
+        <a href="/de/einrichtungen/">Seniorenheime § 43b (DE)</a>
+        <a href="/fr/etablissements/">Établissements &amp; EHPAD (FR/QC)</a>
+      </div>
+      <div class="footer-col">
+        <h4>Trust &amp; Legal</h4>
+        <a href="/impressum/">Impressum (§ 5 DDG / GPSR)</a>
+        <a href="/privacy/">Privacy Policy (Zero Cookies)</a>
+        <a href="mailto:hello@prymna.com">hello@prymna.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Prymna Puzzles · Imprint of Samuel J. Alexander</span>
+      <span>100% Self-Hosted Fonts · Zero Cookies · Zero Third-Party Trackers (DSGVO)</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function() {
+  const lpBtn = document.getElementById('lpToggle');
+  if (lpBtn) {
+    lpBtn.addEventListener('click', () => {
+      const on = document.documentElement.classList.toggle('large-print');
+      lpBtn.setAttribute('aria-pressed', String(on));
+      lpBtn.textContent = on ? 'A+ Large Print: ON' : 'A+ Large Print';
+    });
+  }
+  const mb = document.getElementById('menuBtn');
+  const dr = document.getElementById('mobileDrawer');
+  if (mb && dr) {
+    mb.addEventListener('click', () => {
+      const open = dr.classList.toggle('open');
+      mb.setAttribute('aria-expanded', String(open));
+    });
+    dr.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      dr.classList.remove('open');
+      mb.setAttribute('aria-expanded', 'false');
+    }));
+  }
+  const revs = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && revs.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    revs.forEach(el => io.observe(el));
+  } else {
+    revs.forEach(el => el.classList.add('in'));
+  }
+})();
+</script>
+<script>
+const DAILY_POOL = [{"day": 1, "slug": "morning-garden", "title": "Warm-Up #1 · Morning Garden", "lang": "EN", "rows": ["SUNRLM", "BTOAEP", "OECALM", "OAVTWN", "KLRIDS", "GTEAMP"], "targets": {"SUN": ["0-0", "0-1", "0-2"], "BOOK": ["1-0", "2-0", "3-0", "4-0"], "CALM": ["2-2", "2-3", "2-4", "2-5"], "TEA": ["5-1", "5-2", "5-3"]}, "pdf": "/assets/printables/en-large-print-word-search.pdf"}, {"day": 2, "slug": "im-gruenen-de", "title": "Warm-Up #2 · Im Grünen (DE)", "lang": "DE", "rows": ["SONNEP", "BMTWLG", "LUIAER", "UCRLDT", "MKEDWN", "EBAUMS"], "targets": {"SONNE": ["0-0", "0-1", "0-2", "0-3", "0-4"], "BLUME": ["1-0", "2-0", "3-0", "4-0", "5-0"], "WALD": ["1-3", "2-3", "3-3", "4-3"], "BAUM": ["5-1", "5-2", "5-3", "5-4"]}, "pdf": "/assets/printables/de-senioren-mix.pdf"}, {"day": 3, "slug": "nature-quebec-fr", "title": "Warm-Up #3 · Nature du Québec (FR/QC)", "lang": "FR-CA", "rows": ["ERABLE", "FNMPST", "OEACRU", "RIRMLK", "EGNWVP", "TEOURS"], "targets": {"ERABLE": ["0-0", "0-1", "0-2", "0-3", "0-4", "0-5"], "FORET": ["1-0", "2-0", "3-0", "4-0", "5-0"], "NEIGE": ["1-1", "2-1", "3-1", "4-1", "5-1"], "OURS": ["5-2", "5-3", "5-4", "5-5"]}, "pdf": "/assets/printables/fr-ca-mots-caches-quebec.pdf"}, {"day": 4, "slug": "quiet-harbor", "title": "Warm-Up #4 · Quiet Harbor", "lang": "EN", "rows": ["LAMPTR", "BREEZE", "OAGSNK", "ATCOVE", "TSAILS", "RPINES"], "targets": {"LAMP": ["0-0", "0-1", "0-2", "0-3"], "BOAT": ["1-0", "2-0", "3-0", "4-0"], "BREEZE": ["1-0", "1-1", "1-2", "1-3", "1-4", "1-5"], "COVE": ["3-2", "3-3", "3-4", "3-5"]}, "pdf": "/assets/printables/en-large-print-word-search.pdf"}, {"day": 5, "slug": "kaffeepause-de", "title": "Warm-Up #5 · Kaffeepause (DE)", "lang": "DE", "rows": ["KAFFEE", "RUTNLM", "UHRTAS", "HESTIR", "EWIESE", "NLICHT"], "targets": {"KAFFEE": ["0-0", "0-1", "0-2", "0-3", "0-4", "0-5"], "RUHE": ["1-0", "2-0", "3-0", "4-0"], "WIESE": ["4-1", "4-2", "4-3", "4-4", "4-5"], "LICHT": ["5-1", "5-2", "5-3", "5-4", "5-5"]}, "pdf": "/assets/printables/de-anagramme.pdf"}, {"day": 6, "slug": "douceur-matin-fr", "title": "Warm-Up #6 · Douceur du Matin (FR)", "lang": "FR", "rows": ["SOLEIL", "JRMNPT", "ACAFES", "RFLOUR", "DPAINS", "INMATI"], "targets": {"SOLEIL": ["0-0", "0-1", "0-2", "0-3", "0-4", "0-5"], "JARDIN": ["1-0", "2-0", "3-0", "4-0", "5-0", "5-1"], "CAFE": ["2-1", "2-2", "2-3", "2-4"], "PAIN": ["4-1", "4-2", "4-3", "4-4"]}, "pdf": "/assets/printables/fr-jeux-gros-caracteres.pdf"}, {"day": 7, "slug": "autumn-trail", "title": "Warm-Up #7 · Autumn Trail", "lang": "EN", "rows": ["ACORNS", "PWTMLK", "AERIOE", "TNAILN", "HCREEK", "DESKOP"], "targets": {"ACORN": ["0-0", "0-1", "0-2", "0-3", "0-4"], "PATH": ["1-0", "2-0", "3-0", "4-0"], "CREEK": ["4-1", "4-2", "4-3", "4-4", "4-5"], "DESK": ["5-0", "5-1", "5-2", "5-3"]}, "pdf": "/assets/printables/en-large-print-sudoku.pdf"}];
+const params = new URLSearchParams(window.location.search);
+const requestedDay = Number(params.get('day'));
+const dayIndex = (requestedDay >= 1 && requestedDay <= DAILY_POOL.length)
+  ? (requestedDay - 1)
+  : (Math.floor(Date.now() / 86400000) % DAILY_POOL.length);
+const CUR = DAILY_POOL[dayIndex];
+
+const picked = new Set();
+const found = new Set();
+let hintsUsed = 0;
+
+function loadStreak() {
+  try {
+    const s = JSON.parse(localStorage.getItem('prymna_daily_streak') || '{"count":0,"last":""}');
+    document.getElementById('streakBadge').textContent = '🔥 Streak: ' + (s.count || 0);
+    return s;
+  } catch (e) {
+    return { count: 0, last: '' };
+  }
+}
+
+function bumpStreak() {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const s = loadStreak();
+    if (s.last !== today) {
+      const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      s.count = (s.last === yest) ? (s.count + 1) : 1;
+      s.last = today;
+      localStorage.setItem('prymna_daily_streak', JSON.stringify(s));
+    }
+    document.getElementById('streakBadge').textContent = '🔥 Streak: ' + s.count;
+  } catch (e) {}
+}
+
+function renderDaily() {
+  document.getElementById('playLangKicker').textContent = 'PRYMNA DAILY · ' + CUR.lang + ' · DAY #' + CUR.day;
+  document.getElementById('playTitle').textContent = CUR.title;
+  document.getElementById('printPdfBtn').href = CUR.pdf;
+  const g = document.getElementById('playGrid');
+  g.innerHTML = '';
+  CUR.rows.forEach((rowStr, r) => {
+    for (let c = 0; c < rowStr.length; c++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ws-cell';
+      btn.dataset.rc = r + '-' + c;
+      btn.textContent = rowStr[c];
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('solved')) return;
+        const rc = btn.dataset.rc;
+        if (picked.has(rc)) { picked.delete(rc); btn.classList.remove('picked'); }
+        else { picked.add(rc); btn.classList.add('picked'); }
+        checkDaily();
+      });
+      g.appendChild(btn);
+    }
+  });
+  const wbox = document.getElementById('playWords');
+  wbox.innerHTML = '';
+  Object.keys(CUR.targets).forEach(w => {
+    const sp = document.createElement('span');
+    sp.className = 'ws-word';
+    sp.dataset.w = w;
+    sp.textContent = w;
+    sp.addEventListener('click', () => {
+      if (found.has(w)) return;
+      hintsUsed++;
+      const first = CUR.targets[w][0];
+      picked.add(first);
+      const cell = document.querySelector('#playGrid .ws-cell[data-rc="' + first + '"]');
+      if (cell) cell.classList.add('picked');
+      document.getElementById('playStatus').textContent = 'Hint: "' + w + '" starts at the highlighted letter!';
+    });
+    wbox.appendChild(sp);
+  });
+  loadStreak();
+}
+
+function checkDaily() {
+  const total = Object.keys(CUR.targets).length;
+  for (const [word, cells] of Object.entries(CUR.targets)) {
+    if (!found.has(word) && cells.every(rc => picked.has(rc))) {
+      found.add(word);
+      cells.forEach(rc => {
+        const el = document.querySelector('#playGrid .ws-cell[data-rc="' + rc + '"]');
+        if (el) { el.classList.remove('picked'); el.classList.add('solved'); }
+      });
+      const pill = document.querySelector('#playWords .ws-word[data-w="' + word + '"]');
+      if (pill) pill.classList.add('found');
+    }
+  }
+  const st = document.getElementById('playStatus');
+  if (found.size === total) {
+    bumpStreak();
+    st.textContent = 'Solved all ' + total + ' words! Copy your share grid or print a full large-print sheet.';
+  } else if (found.size > 0) {
+    st.textContent = found.size + ' of ' + total + ' words found — keep going!';
+  } else {
+    st.textContent = '';
+  }
+}
+
+function resetDaily() {
+  picked.clear();
+  found.clear();
+  hintsUsed = 0;
+  document.querySelectorAll('#playGrid .ws-cell').forEach(c => c.classList.remove('picked', 'solved'));
+  document.querySelectorAll('#playWords .ws-word').forEach(p => p.classList.remove('found'));
+  document.getElementById('playStatus').textContent = '';
+  document.getElementById('shareFeedback').textContent = '';
+}
+
+function copyDailyShare() {
+  const total = Object.keys(CUR.targets).length;
+  const cells = [];
+  for (let r = 0; r < 6; r++) {
+    let line = '';
+    for (let c = 0; c < 6; c++) {
+      const el = document.querySelector('#playGrid .ws-cell[data-rc="' + r + '-' + c + '"]');
+      if (el && el.classList.contains('solved')) line += '🟩';
+      else if (el && el.classList.contains('picked')) line += '🟧';
+      else line += '⬜';
+    }
+    cells.push(line);
+  }
+  const text = 'Prymna Warm-Up #' + CUR.day + ' (' + CUR.lang + ') — ' + found.size + '/' + total + ' words' +
+    (hintsUsed ? ' (' + hintsUsed + ' hint)' : ' · No hints') + '\n' + cells.join('\n') + '\nhttps://prymna.com/play/';
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      document.getElementById('shareFeedback').textContent = 'Copied! Paste into WhatsApp, email, or social.';
+    }).catch(() => {
+      document.getElementById('shareFeedback').textContent = text;
+    });
+  } else {
+    document.getElementById('shareFeedback').textContent = text;
+  }
+}
+
+renderDaily();
+</script>
+</body>
+</html>
