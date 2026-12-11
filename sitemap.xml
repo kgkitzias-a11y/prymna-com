@@ -147,6 +147,12 @@
     <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/sudoku-letra-grande-imprimir/"/>
   </url>
   <url>
+    <loc>https://prymna.com/es/sopa-de-letras-para-imprimir/</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/large-print-word-search/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://prymna.com/es/sopa-de-letras-para-imprimir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/large-print-word-search/"/>
+  </url>
+  <url>
     <loc>https://prymna.com/it/sudoku-caratteri-grandi-stampare/</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/large-print-sudoku/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/large-print-sudoku/"/>
@@ -166,11 +172,9 @@
   </url>
   <url>
     <loc>https://prymna.com/printables/large-print-word-search/</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/large-print-word-search/"/>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/printables/large-print-word-search/"/>
-    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/kostenlose-raetsel-senioren/"/>
-    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://prymna.com/fr/jeux-gratuits-gros-caracteres/"/>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://prymna.com/fr-ca/mots-caches-enfants-quebec/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://prymna.com/es/sopa-de-letras-para-imprimir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/printables/large-print-word-search/"/>
   </url>
   <url>
     <loc>https://prymna.com/printables/large-print-sudoku/</loc>
