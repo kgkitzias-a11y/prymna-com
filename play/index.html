@@ -21,7 +21,8 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/assets/style.css?v=20261210b">
+  <link rel="stylesheet" href="/assets/style.css?v=20261211c">
+
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Prymna Daily 60-Second Analog Warm-Up", "url": "https://prymna.com/play/", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Prymna Puzzles"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://prymna.com/"}, {"@type": "ListItem", "position": 2, "name": "Daily Play", "item": "https://prymna.com/play/"}]}</script>
 </head>
@@ -46,7 +47,7 @@
   </div>
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="/#books">Library</a>
-    <a href="/printables/">Free Printable Puzzles (12 PDFs)</a>
+    <a href="/printables/">Free Printables</a>
     <a href="/journal/">Editorial Journal (Science &amp; Guides)</a>
     <a href="/play/">Daily 60-Second Mini-Puzzle</a>
     <a href="/bonus/">Free 20-Puzzle Bonus Pack (PDF)</a>
@@ -87,9 +88,9 @@
           <div class="ws-grid" id="playGrid" role="group" aria-label="Daily 6 by 6 word puzzle"></div>
         </div>
         <div>
-          <p style="color:var(--muted); margin-top:0;">Tap letters to highlight each hidden word. Stuck? Tap any word pill below for a gentle starting-letter hint.</p>
+          <p style="color:var(--muted); margin-top:0;">Tap letters or drag along a row or column. Your progress saves on this device. Tap a word for a starting-letter hint.</p>
           <div class="ws-words" id="playWords"></div>
-          <div id="playStatus" style="margin-top:16px; min-height:24px; font-weight:700; color:var(--sage);"></div>
+          <div id="playStatus" role="status" style="margin-top:16px; min-height:24px; font-weight:700; color:var(--sage);"></div>
           <div class="cta-row" style="margin-top:20px;">
             <button type="button" class="btn btn-navy" id="copyShareBtn" onclick="copyDailyShare()" style="padding:10px 18px; font-size:0.88rem;">Copy Result Grid</button>
             <button type="button" class="a11y-btn" onclick="resetDaily()">Reset</button>
@@ -175,17 +176,157 @@
 })();
 </script>
 <script>
+function createWordSearch(grid, words, targets, storageKey, slug, onStatus) {
+  const cells = new Map(Array.from(grid.querySelectorAll('.ws-cell'), el => [el.dataset.rc, el]));
+  const picked = new Set();
+  const found = new Set();
+  let hintsUsed = 0;
+  let gesture = null;
+  let handledPointer = false;
+
+  function readProgress() {
+    try {
+      const data = JSON.parse(localStorage.getItem(storageKey));
+      if (data && typeof data === 'object' && !Array.isArray(data)) return data;
+    } catch (e) {}
+    return {};
+  }
+
+  function persist(reset = false) {
+    try {
+      const progress = {picked: [...picked], found: [...found]};
+      if (slug) {
+        const puzzles = readProgress();
+        if (reset) delete puzzles[slug];
+        else puzzles[slug] = {...progress, hintsUsed};
+        if (Object.keys(puzzles).length) localStorage.setItem(storageKey, JSON.stringify(puzzles));
+        else localStorage.removeItem(storageKey);
+      } else if (reset) localStorage.removeItem(storageKey);
+      else localStorage.setItem(storageKey, JSON.stringify(progress));
+    } catch (e) {}
+  }
+
+  function render() {
+    const solved = new Set();
+    for (const [word, coords] of Object.entries(targets)) {
+      if (coords.every(rc => picked.has(rc))) {
+        found.add(word);
+        coords.forEach(rc => solved.add(rc));
+      }
+    }
+    cells.forEach((el, rc) => {
+      el.classList.toggle('picked', picked.has(rc) && !solved.has(rc));
+      el.classList.toggle('solved', solved.has(rc));
+      el.setAttribute('aria-pressed', String(picked.has(rc)));
+    });
+    words.querySelectorAll('.ws-word').forEach(el => el.classList.toggle('found', found.has(el.dataset.w)));
+  }
+
+  function commit(hint) {
+    render();
+    persist();
+    onStatus(found.size, true, hint);
+  }
+
+  function toggle(rc) {
+    if (cells.get(rc).classList.contains('solved')) return;
+    if (picked.has(rc)) picked.delete(rc);
+    else picked.add(rc);
+    commit();
+  }
+
+  function lineTo(end) {
+    if (!end || !grid.contains(end)) return [];
+    const [r, c] = gesture.start.split('-').map(Number);
+    const [row, col] = end.dataset.rc.split('-').map(Number);
+    if (row !== r && col !== c) return [];
+    const length = Math.max(Math.abs(row - r), Math.abs(col - c)) + 1;
+    return Array.from({length}, (_, i) =>
+      (r + i * Math.sign(row - r)) + '-' + (c + i * Math.sign(col - c)));
+  }
+
+  function hit(event) {
+    return document.elementFromPoint(event.clientX, event.clientY)?.closest('.ws-cell');
+  }
+
+  function clearGesture() {
+    gesture = null;
+    grid.querySelectorAll('.drag-preview').forEach(el => el.classList.remove('drag-preview'));
+  }
+
+  grid.addEventListener('pointerdown', event => {
+    const cell = event.target.closest('.ws-cell');
+    if (!cell || gesture || !event.isPrimary || event.button !== 0) return;
+    handledPointer = true;
+    gesture = {id: event.pointerId, start: cell.dataset.rc};
+    cell.setPointerCapture(event.pointerId);
+  });
+  grid.addEventListener('pointermove', event => {
+    if (gesture?.id !== event.pointerId) return;
+    const line = lineTo(hit(event));
+    cells.forEach((el, rc) => el.classList.toggle('drag-preview', line.length > 1 && line.includes(rc)));
+  });
+  grid.addEventListener('pointerup', event => {
+    if (gesture?.id !== event.pointerId) return;
+    const line = lineTo(hit(event));
+    clearGesture();
+    if (line.length === 1) toggle(line[0]);
+    if (line.length > 1) {
+      line.forEach(rc => picked.add(rc));
+      commit();
+    }
+  });
+  for (const type of ['pointercancel', 'lostpointercapture']) {
+    grid.addEventListener(type, event => {
+      if (gesture?.id === event.pointerId) clearGesture();
+    });
+  }
+  grid.addEventListener('click', event => {
+    const cell = event.target.closest('.ws-cell');
+    // Native keyboard and assistive activations have no pointer click count.
+    if (cell && (!handledPointer || event.detail === 0)) toggle(cell.dataset.rc);
+    handledPointer = false;
+  });
+  words.addEventListener('click', event => {
+    const word = event.target.closest('.ws-word')?.dataset.w;
+    if (!word || found.has(word)) return;
+    hintsUsed++;
+    picked.add(targets[word][0]);
+    commit(word);
+  });
+
+  const data = readProgress();
+  const saved = slug ? data[slug] : data;
+  if (Array.isArray(saved?.picked)) {
+    saved.picked.forEach(rc => { if (cells.has(rc)) picked.add(rc); });
+    if (Number.isSafeInteger(saved.hintsUsed) && saved.hintsUsed > 0) hintsUsed = saved.hintsUsed;
+  }
+  // The selected coordinates also identify solved words, including shared letters.
+  render();
+  onStatus(found.size, false);
+  return {
+    found,
+    get hintsUsed() { return hintsUsed; },
+    reset() {
+      clearGesture();
+      picked.clear();
+      found.clear();
+      hintsUsed = 0;
+      render();
+      persist(true);
+      onStatus(0, false);
+    }
+  };
+}
 const DAILY_POOL = [{"day": 1, "slug": "morning-garden", "title": "Warm-Up #1 · Morning Garden", "lang": "EN", "rows": ["SUNRLM", "BTOAEP", "OECALM", "OAVTWN", "KLRIDS", "GTEAMP"], "targets": {"SUN": ["0-0", "0-1", "0-2"], "BOOK": ["1-0", "2-0", "3-0", "4-0"], "CALM": ["2-2", "2-3", "2-4", "2-5"], "TEA": ["5-1", "5-2", "5-3"]}, "pdf": "/assets/printables/en-large-print-word-search.pdf"}, {"day": 2, "slug": "im-gruenen-de", "title": "Warm-Up #2 · Im Grünen (DE)", "lang": "DE", "rows": ["SONNEP", "BMTWLG", "LUIAER", "UCRLDT", "MKEDWN", "EBAUMS"], "targets": {"SONNE": ["0-0", "0-1", "0-2", "0-3", "0-4"], "BLUME": ["1-0", "2-0", "3-0", "4-0", "5-0"], "WALD": ["1-3", "2-3", "3-3", "4-3"], "BAUM": ["5-1", "5-2", "5-3", "5-4"]}, "pdf": "/assets/printables/de-senioren-mix.pdf"}, {"day": 3, "slug": "nature-quebec-fr", "title": "Warm-Up #3 · Nature du Québec (FR/QC)", "lang": "FR-CA", "rows": ["ERABLE", "FNMPST", "OEACRU", "RIRMLK", "EGNWVP", "TEOURS"], "targets": {"ERABLE": ["0-0", "0-1", "0-2", "0-3", "0-4", "0-5"], "FORET": ["1-0", "2-0", "3-0", "4-0", "5-0"], "NEIGE": ["1-1", "2-1", "3-1", "4-1", "5-1"], "OURS": ["5-2", "5-3", "5-4", "5-5"]}, "pdf": "/assets/printables/fr-ca-mots-caches-quebec.pdf"}, {"day": 4, "slug": "quiet-harbor", "title": "Warm-Up #4 · Quiet Harbor", "lang": "EN", "rows": ["LAMPTR", "BREEZE", "OAGSNK", "ATCOVE", "TSAILS", "RPINES"], "targets": {"LAMP": ["0-0", "0-1", "0-2", "0-3"], "BOAT": ["1-0", "2-0", "3-0", "4-0"], "BREEZE": ["1-0", "1-1", "1-2", "1-3", "1-4", "1-5"], "COVE": ["3-2", "3-3", "3-4", "3-5"]}, "pdf": "/assets/printables/en-large-print-word-search.pdf"}, {"day": 5, "slug": "kaffeepause-de", "title": "Warm-Up #5 · Kaffeepause (DE)", "lang": "DE", "rows": ["KAFFEE", "RUTNLM", "UHRTAS", "HESTIR", "EWIESE", "NLICHT"], "targets": {"KAFFEE": ["0-0", "0-1", "0-2", "0-3", "0-4", "0-5"], "RUHE": ["1-0", "2-0", "3-0", "4-0"], "WIESE": ["4-1", "4-2", "4-3", "4-4", "4-5"], "LICHT": ["5-1", "5-2", "5-3", "5-4", "5-5"]}, "pdf": "/assets/printables/de-anagramme.pdf"}, {"day": 6, "slug": "douceur-matin-fr", "title": "Warm-Up #6 · Douceur du Matin (FR)", "lang": "FR", "rows": ["SOLEIL", "JRMNPT", "ACAFES", "RFLOUR", "DPAINS", "INMATI"], "targets": {"SOLEIL": ["0-0", "0-1", "0-2", "0-3", "0-4", "0-5"], "JARDIN": ["1-0", "2-0", "3-0", "4-0", "5-0", "5-1"], "CAFE": ["2-1", "2-2", "2-3", "2-4"], "PAIN": ["4-1", "4-2", "4-3", "4-4"]}, "pdf": "/assets/printables/fr-jeux-gros-caracteres.pdf"}, {"day": 7, "slug": "autumn-trail", "title": "Warm-Up #7 · Autumn Trail", "lang": "EN", "rows": ["ACORNS", "PWTMLK", "AERIOE", "TNAILN", "HCREEK", "DESKOP"], "targets": {"ACORN": ["0-0", "0-1", "0-2", "0-3", "0-4"], "PATH": ["1-0", "2-0", "3-0", "4-0"], "CREEK": ["4-1", "4-2", "4-3", "4-4", "4-5"], "DESK": ["5-0", "5-1", "5-2", "5-3"]}, "pdf": "/assets/printables/en-large-print-sudoku.pdf"}];
 const params = new URLSearchParams(window.location.search);
 const requestedDay = Number(params.get('day'));
-const dayIndex = (requestedDay >= 1 && requestedDay <= DAILY_POOL.length)
+const dayIndex = (Number.isInteger(requestedDay) && requestedDay >= 1 && requestedDay <= DAILY_POOL.length)
   ? (requestedDay - 1)
   : (Math.floor(Date.now() / 86400000) % DAILY_POOL.length);
 const CUR = DAILY_POOL[dayIndex];
 
-const picked = new Set();
-const found = new Set();
-let hintsUsed = 0;
+let dailyGame;
 
 function loadStreak() {
   try {
@@ -224,68 +365,40 @@ function renderDaily() {
       btn.className = 'ws-cell';
       btn.dataset.rc = r + '-' + c;
       btn.textContent = rowStr[c];
-      btn.addEventListener('click', () => {
-        if (btn.classList.contains('solved')) return;
-        const rc = btn.dataset.rc;
-        if (picked.has(rc)) { picked.delete(rc); btn.classList.remove('picked'); }
-        else { picked.add(rc); btn.classList.add('picked'); }
-        checkDaily();
-      });
       g.appendChild(btn);
     }
   });
   const wbox = document.getElementById('playWords');
   wbox.innerHTML = '';
   Object.keys(CUR.targets).forEach(w => {
-    const sp = document.createElement('span');
+    const sp = document.createElement('button');
+    sp.type = 'button';
     sp.className = 'ws-word';
     sp.dataset.w = w;
     sp.textContent = w;
-    sp.addEventListener('click', () => {
-      if (found.has(w)) return;
-      hintsUsed++;
-      const first = CUR.targets[w][0];
-      picked.add(first);
-      const cell = document.querySelector('#playGrid .ws-cell[data-rc="' + first + '"]');
-      if (cell) cell.classList.add('picked');
-      document.getElementById('playStatus').textContent = 'Hint: "' + w + '" starts at the highlighted letter!';
-    });
     wbox.appendChild(sp);
   });
   loadStreak();
+  dailyGame = createWordSearch(g, wbox, CUR.targets, 'prymna_daily_progress_v1', CUR.slug, dailyStatus);
 }
 
-function checkDaily() {
+function dailyStatus(count, changed, hint) {
   const total = Object.keys(CUR.targets).length;
-  for (const [word, cells] of Object.entries(CUR.targets)) {
-    if (!found.has(word) && cells.every(rc => picked.has(rc))) {
-      found.add(word);
-      cells.forEach(rc => {
-        const el = document.querySelector('#playGrid .ws-cell[data-rc="' + rc + '"]');
-        if (el) { el.classList.remove('picked'); el.classList.add('solved'); }
-      });
-      const pill = document.querySelector('#playWords .ws-word[data-w="' + word + '"]');
-      if (pill) pill.classList.add('found');
-    }
-  }
   const st = document.getElementById('playStatus');
-  if (found.size === total) {
-    bumpStreak();
+  if (count === total) {
+    if (changed) bumpStreak();
     st.textContent = 'Solved all ' + total + ' words! Copy your share grid or print a full large-print sheet.';
-  } else if (found.size > 0) {
-    st.textContent = found.size + ' of ' + total + ' words found — keep going!';
+  } else if (hint) {
+    st.textContent = 'Hint: "' + hint + '" starts at the highlighted letter!';
+  } else if (count > 0) {
+    st.textContent = count + ' of ' + total + ' words found — keep going!';
   } else {
     st.textContent = '';
   }
 }
 
 function resetDaily() {
-  picked.clear();
-  found.clear();
-  hintsUsed = 0;
-  document.querySelectorAll('#playGrid .ws-cell').forEach(c => c.classList.remove('picked', 'solved'));
-  document.querySelectorAll('#playWords .ws-word').forEach(p => p.classList.remove('found'));
-  document.getElementById('playStatus').textContent = '';
+  dailyGame.reset();
   document.getElementById('shareFeedback').textContent = '';
 }
 
@@ -302,8 +415,8 @@ function copyDailyShare() {
     }
     cells.push(line);
   }
-  const text = 'Prymna Warm-Up #' + CUR.day + ' (' + CUR.lang + ') — ' + found.size + '/' + total + ' words' +
-    (hintsUsed ? ' (' + hintsUsed + ' hint)' : ' · No hints') + '\n' + cells.join('\n') + '\nhttps://prymna.com/play/';
+  const text = 'Prymna Warm-Up #' + CUR.day + ' (' + CUR.lang + ') — ' + dailyGame.found.size + '/' + total + ' words' +
+    (dailyGame.hintsUsed ? ' (' + dailyGame.hintsUsed + ' hints)' : ' · No hints') + '\n' + cells.join('\n') + '\nhttps://prymna.com/play/';
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => {
       document.getElementById('shareFeedback').textContent = 'Copied! Paste into WhatsApp, email, or social.';

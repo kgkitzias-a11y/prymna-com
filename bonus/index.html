@@ -28,7 +28,8 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/assets/style.css?v=20261210b">
+  <link rel="stylesheet" href="/assets/style.css?v=20261211c">
+
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the 20-Puzzle Large-Print Bonus Pack completely free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can download all 23 print-ready pages (7 puzzle formats + complete solutions) immediately at zero cost, with zero cookies and no obligation to leave a review."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://prymna.com/"}, {"@type": "ListItem", "position": 2, "name": "Free 20-Puzzle Bonus Pack", "item": "https://prymna.com/bonus/"}]}</script>
 </head>
@@ -53,7 +54,7 @@
   </div>
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="/#books">Library</a>
-    <a href="/printables/">Free Printable Puzzles (12 PDFs)</a>
+    <a href="/printables/">Free Printables</a>
     <a href="/journal/">Editorial Journal (Science &amp; Guides)</a>
     <a href="/play/">Daily 60-Second Mini-Puzzle</a>
     <a href="/bonus/">Free 20-Puzzle Bonus Pack (PDF)</a>
@@ -98,17 +99,28 @@
     </div>
 
     <div class="editorial-box">
+      <div id="bonusSent" class="bonus-status" role="status" tabindex="-1" hidden>Check your inbox for an email from the Prymna Puzzle Club. Click the link to confirm your subscription. If needed, check Spam or Promotions.</div>
+      <div id="bonusConfirmed" class="bonus-status confirmed" role="status" tabindex="-1" hidden>
+        <p>Subscription confirmed! Welcome to the Prymna Puzzle Club. Your free 20-puzzle bonus pack is ready below.</p>
+        <a class="btn btn-navy" href="/assets/Prymna_Puzzles_Free_20_Bonus_Pack.pdf" download>Download the free 20-puzzle PDF</a>
+      </div>
       <div class="kicker">Optional Release-Day Club</div>
-      <h2>Join the Prymna Puzzle Club (Free New-Release Packs)</h2>
-      <p style="color:var(--muted); max-width:720px;">Want a fresh free printable mini-pack whenever Samuel J. Alexander releases a new large-print volume in your language (including our upcoming Winter 2027 Collector's Wave)? Send us a quick opt-in note below and mention your preferred language (EN, DE, FR/QC, IT, or ES).</p>
-      <!-- BREVO_FORM_HOOK: Drop Brevo embedded Double Opt-In form URL here once Kostas creates the free Brevo list -->
-      <div class="cta-row" style="margin:24px 0;">
-        <a class="btn btn-navy" href="mailto:hello@prymna.com?subject=Prymna%20Puzzle%20Club%20Opt-In&body=Hello%20Prymna%20Puzzles%2C%0A%0APlease%20add%20me%20to%20the%20Prymna%20Puzzle%20Club%20for%20free%20bonus%20puzzles%20and%20new%20release%20notes.%0APreferred%20language%20(EN%2FDE%2FFR%2FIT%2FES)%3A%20">Join via Email (hello@prymna.com)</a>
-        <a class="btn btn-gold" href="https://www.amazon.com/author/samueljalexander" target="_blank" rel="noopener">Or Click "+ Follow" on Amazon</a>
-      </div>
-      <div class="notice">
-        <strong>GDPR &amp; German § 7 UWG Transparency:</strong> Joining the Puzzle Club is completely optional and independent of leaving any book review. We use strict Double Opt-In confirmation, never sell or share your email, and you can unsubscribe at any time by replying "Unsubscribe" to <a href="mailto:hello@prymna.com">hello@prymna.com</a>. See our <a href="/privacy/">Privacy Policy</a> and <a href="/impressum/">Impressum</a>.
-      </div>
+      <h2>Join the Prymna Puzzle Club</h2>
+      <p>Get a free printable mini-pack by email when Samuel J. Alexander releases a new large-print volume in English.</p>
+      <!-- BREVO_FORM_HOOK -->
+      <form method="POST" action="https://70451d6e.sibforms.com/serve/MUIFABgvDAGJkeQzwfOT-tohkSi2OGk6OHC0vXZLUNrnSCbAyj6hkgkfAEQGnxPA_cXWSU1uM8VMAaLyDO6KauUxWi_Zta-svR0AIEr3RpxbEGm3qi1WUNepCkcdJKrTrCSyhtHrub5G4UMfTMAIduWP6JkDwPLiXUu8d6gH_blj8fEb9D_BLqmB1SrMzYmYiAkGjbTVHwZDdwNrAg==" aria-describedby="clubConsent">
+        <label for="clubEmail">Email address</label>
+        <div class="bonus-form-row">
+          <input id="clubEmail" type="email" name="EMAIL" autocomplete="email" required placeholder="Email address" aria-label="Email address">
+          <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+          <input type="hidden" name="locale" value="en">
+          <input type="hidden" name="html_type" value="simple">
+          <button type="submit" class="btn btn-navy">Join the Puzzle Club</button>
+        </div>
+      </form>
+      <p id="clubConsent" class="notice">Joining is optional. You can download the PDF immediately without subscribing. If you join, Brevo, hosted in the EU, will email you a confirmation link. Your subscription starts when you confirm. Unsubscribe instantly with one click in any club email. <small>§ 7 UWG · Art. 7(4) GDPR ·
+        <a href="/privacy/">Privacy policy</a> · <a href="/impressum/">Legal notice</a></small></p>
+      <a class="btn btn-gold" href="https://www.amazon.com/author/samueljalexander" target="_blank" rel="noopener">Follow Samuel J. Alexander on Amazon</a>
     </div>
 
     <div class="pillars-grid" style="margin-top:32px;">
@@ -188,6 +200,17 @@
   }
 })();
 </script>
-
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('confirmed') === '1' ? 'bonusConfirmed'
+    : params.get('sent') === '1' ? 'bonusSent' : null;
+  if (id) {
+    const banner = document.getElementById(id);
+    banner.hidden = false;
+    banner.focus();
+  }
+})();
+</script>
 </body>
 </html>

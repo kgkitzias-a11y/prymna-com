@@ -28,9 +28,10 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/assets/style.css?v=20261210b">
+  <link rel="stylesheet" href="/assets/style.css?v=20261211c">
+
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pack Bonus Gratuit : 20 Jeux en Gros Caractères", "acceptedAnswer": {"@type": "Answer", "text": "Téléchargez immédiatement 23 pages prêtes à imprimer (format A4 ou Lettre US) réunissant nos 7 familles de jeux phares, avec tous les corrigés visuels en fin de cahier."}}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Fil d’ArianeList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prymna Puzzles", "item": "https://prymna.com/"}, {"@type": "ListItem", "position": 2, "name": "Pack Bonus Gratuit : 20 Jeux en Gros Caractères", "item": "https://prymna.com/fr/bonus/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prymna Puzzles", "item": "https://prymna.com/"}, {"@type": "ListItem", "position": 2, "name": "Pack Bonus Gratuit : 20 Jeux en Gros Caractères", "item": "https://prymna.com/fr/bonus/"}]}</script>
 </head>
 <body>
 <header class="site-header">
@@ -53,7 +54,7 @@
   </div>
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="/#books">Bibliothèque</a>
-    <a href="/printables/">Jeux gratuits à imprimer (12 PDF)</a>
+    <a href="/printables/">Fiches gratuites</a>
     <a href="/journal/">Journal (sciences &amp; guides)</a>
     <a href="/play/">Mini-jeu quotidien de 60 secondes</a>
     <a href="/fr/bonus/">Cahier bonus gratuit de 20 jeux (PDF)</a>
@@ -82,15 +83,31 @@
 <section class="section">
   <div class="wrap">
     <div class="editorial-box" style="margin-bottom:44px;">
+      <div id="bonusSent" class="bonus-status" role="status" tabindex="-1" hidden>Vérifiez votre boîte de réception. Cliquez sur le lien dans notre courriel pour confirmer votre inscription au Club Prymna. Pensez aussi aux courriels indésirables et à l’onglet Promotions.</div>
+      <div id="bonusConfirmed" class="bonus-status confirmed" role="status" tabindex="-1" hidden>
+        <p>Inscription confirmée ! Bienvenue au Club Prymna. Téléchargez votre cahier gratuit de 20 jeux ci-dessous.</p>
+        <a class="btn btn-navy" href="/assets/Prymna_Puzzles_Free_20_Bonus_Pack.pdf" download>Télécharger le PDF gratuit de 20 jeux</a>
+      </div>
       <div class="kicker">Club Lecteurs Optionnel (Double Opt-In)</div>
       <h2>Recevez 4 nouvelles grilles gratuites à chaque parution</h2>
-      <p style="color:var(--muted); max-width:740px;">Envie d&#x27;un petit cahier PDF gratuit lors de nos nouvelles sorties en gros caractères (Mots fléchés Tome 2, Mots cachés Québec Vol. 2) ? Inscrivez-vous librement ci-dessous (sans cookies).</p>
-      <!-- BREVO_FORM_HOOK: Drop Brevo embedded Double Opt-In form URL here once Kostas creates the free Brevo list -->
+      <p>Envie d&#x27;un petit cahier PDF gratuit lors de nos nouvelles sorties en gros caractères (Mots fléchés Tome 2, Mots cachés Québec Vol. 2) ? Inscrivez-vous librement ci-dessous (sans cookies).</p>
+      <!-- BREVO_FORM_HOOK -->
+      <form method="POST" action="https://70451d6e.sibforms.com/serve/MUIFABbpjkDRwnH-N5v9iVa0jLefiQBTz_2RXPgZtGLqnXjyQuKH-CPPgEF1lBRHdPMnJ-htsMbOq4sFlvVFo9r0lh-QS08yQH1mNzfJ8EaoM4iB_cxGRL6DDg-rEJimlYMSPXqzQjYej9oARCjKeTLI534_Tu-1HP3REx82-gtqtpGADGTb287PK4HgWykClNXPqUL-wNiXUtrHKw==" aria-describedby="clubConsent">
+        <label for="clubEmail">Adresse courriel</label>
+        <div class="bonus-form-row">
+          <input id="clubEmail" type="email" name="EMAIL" autocomplete="email" required placeholder="Adresse courriel" aria-label="Adresse courriel">
+          <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+          <input type="hidden" name="locale" value="fr">
+          <input type="hidden" name="html_type" value="simple">
+          <button type="submit" class="btn btn-navy">M’inscrire au Club Prymna</button>
+        </div>
+      </form>
+      <p id="clubConsent" class="notice">L’inscription est facultative. Vous pouvez télécharger le PDF immédiatement sans vous abonner. Si vous vous inscrivez, Brevo, hébergé dans l’UE, vous enverra un lien par courriel. Votre abonnement commencera après votre confirmation. Chaque courriel du club permet de vous désabonner immédiatement en un clic. <small>§ 7 UWG · art. 7, par. 4 du RGPD ·
+        <a href="/privacy/">Confidentialité</a> · <a href="/impressum/">Mentions légales</a></small></p>
       <div class="cta-row" style="margin:24px 0;">
-        <a class="btn btn-navy" href="mailto:hello@prymna.com?subject=Inscription%20Club%20Prymna%20(FR%2FQC)">S&#x27;inscrire par e-mail (hello@prymna.com)</a>
         <a class="btn btn-gold" href="/fr/jeux-gratuits-gros-caracteres/">Voir toutes nos fiches gratuites à imprimer →</a>
       </div>
-      <div class="notice"><strong>Transparence RGPD &amp; LCAP/CASL :</strong> Le téléchargement des 20 jeux est immédiat, gratuit et totalement indépendant de tout avis lecteur. L'abonnement au club fonctionne par double confirmation (Double Opt-In) avec désinscription en un clic. Voir nos <a href="/impressum/">Mentions légales</a> et notre <a href="/privacy/">Politique de confidentialité (zéro cookie)</a>.</div>
+      
     </div>
 
     <div class="book-grid">
@@ -214,6 +231,17 @@
   }
 })();
 </script>
-
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('confirmed') === '1' ? 'bonusConfirmed'
+    : params.get('sent') === '1' ? 'bonusSent' : null;
+  if (id) {
+    const banner = document.getElementById(id);
+    banner.hidden = false;
+    banner.focus();
+  }
+})();
+</script>
 </body>
 </html>

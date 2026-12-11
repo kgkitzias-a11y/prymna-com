@@ -28,9 +28,10 @@
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
-  <link rel="stylesheet" href="/assets/style.css?v=20261210b">
+  <link rel="stylesheet" href="/assets/style.css?v=20261211c">
+
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pack Bonus Gratuito: 20 Giochi a Caratteri Grandi", "acceptedAnswer": {"@type": "Answer", "text": "Scarica subito 23 pagine pronte per la stampa A4 con tutti i 7 tipi di giochi firmati Prymna Puzzles, completi di soluzioni chiare in fondo al fascicolo."}}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Percorso di navigazioneList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prymna Puzzles", "item": "https://prymna.com/"}, {"@type": "ListItem", "position": 2, "name": "Pack Bonus Gratuito: 20 Giochi a Caratteri Grandi", "item": "https://prymna.com/it/bonus/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prymna Puzzles", "item": "https://prymna.com/"}, {"@type": "ListItem", "position": 2, "name": "Pack Bonus Gratuito: 20 Giochi a Caratteri Grandi", "item": "https://prymna.com/it/bonus/"}]}</script>
 </head>
 <body>
 <header class="site-header">
@@ -53,7 +54,7 @@
   </div>
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="/#books">Libri</a>
-    <a href="/printables/">Giochi gratuiti da stampare (12 PDF)</a>
+    <a href="/printables/">Schede gratuite</a>
     <a href="/journal/">Rivista (scienza &amp; guide)</a>
     <a href="/play/">Mini-gioco quotidiano di 60 secondi</a>
     <a href="/it/bonus/">Raccolta gratuita di 20 giochi (PDF)</a>
@@ -82,15 +83,31 @@
 <section class="section">
   <div class="wrap">
     <div class="editorial-box" style="margin-bottom:44px;">
+      <div id="bonusSent" class="bonus-status" role="status" tabindex="-1" hidden>Controlla la tua casella di posta. Apri il link nella nostra email per confermare l’iscrizione al Club Prymna. Se serve, controlla anche Spam e Promozioni.</div>
+      <div id="bonusConfirmed" class="bonus-status confirmed" role="status" tabindex="-1" hidden>
+        <p>Iscrizione confermata! Ti diamo il benvenuto nel Club Prymna. Scarica qui il tuo fascicolo gratuito con 20 giochi.</p>
+        <a class="btn btn-navy" href="/assets/Prymna_Puzzles_Free_20_Bonus_Pack.pdf" download>Scarica il PDF gratuito con 20 giochi</a>
+      </div>
       <div class="kicker">Club Lettori Facoltativo (Double Opt-In)</div>
       <h2>Unisciti al Club Prymna per nuovi giochi gratuiti</h2>
-      <p style="color:var(--muted); max-width:740px;">Vuoi ricevere nuovi schemi stampabili gratuiti quando escono le nuove edizioni a caratteri grandi in italiano? Scrivici per l&#x27;iscrizione volontaria con doppia conferma.</p>
-      <!-- BREVO_FORM_HOOK: Drop Brevo embedded Double Opt-In form URL here once Kostas creates the free Brevo list -->
+      <p>Vuoi ricevere nuovi schemi stampabili gratuiti quando escono le nuove edizioni a caratteri grandi in italiano? Iscriviti per email con doppia conferma.</p>
+      <!-- BREVO_FORM_HOOK -->
+      <form method="POST" action="https://70451d6e.sibforms.com/serve/MUIFAHfJqrGtwUpscjGMiQKeSaIb-VQFL-n1GAZSGDySad-yPJvoA0Yyd4W5zZNL9IdMaUAIr1FrZzdgiq2xEoZq7-XZxuZT5aPTTIDfr1Rc3Udy3-67ZlCLggvXGvSBF48CKPwtaJUPVOWUE9o1CRpU5WbdGcVXr-ZAh9KLUzotFSuzDAVDvcKZ_19daPi4DNHCO-Q2KvB_hWAXJw==" aria-describedby="clubConsent">
+        <label for="clubEmail">Indirizzo email</label>
+        <div class="bonus-form-row">
+          <input id="clubEmail" type="email" name="EMAIL" autocomplete="email" required placeholder="Indirizzo email" aria-label="Indirizzo email">
+          <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+          <input type="hidden" name="locale" value="it">
+          <input type="hidden" name="html_type" value="simple">
+          <button type="submit" class="btn btn-navy">Iscrivimi al Club Prymna</button>
+        </div>
+      </form>
+      <p id="clubConsent" class="notice">L’iscrizione è facoltativa. Puoi scaricare subito il PDF senza iscriverti. Se ti iscrivi, Brevo, con hosting nell’UE, ti invierà un link via email. L’iscrizione sarà attiva solo dopo la tua conferma. Puoi annullarla immediatamente con un clic dal link in ogni email del club. <small>§ 7 UWG · art. 7, par. 4 GDPR ·
+        <a href="/privacy/">Informativa sulla privacy</a> · <a href="/impressum/">Note legali</a></small></p>
       <div class="cta-row" style="margin:24px 0;">
-        <a class="btn btn-navy" href="mailto:hello@prymna.com?subject=Iscrizione%20Club%20Prymna%20(IT)">Iscriviti via Email (hello@prymna.com)</a>
         <a class="btn btn-gold" href="/it/sudoku-caratteri-grandi-stampare/">Scarica anche il nostro Sudoku A4 gratuito →</a>
       </div>
-      <div class="notice"><strong>Trasparenza GDPR:</strong> Il download del PDF è gratuito e indipendente da qualsiasi recensione. L'iscrizione al club è facoltativa, utilizza conferma Double Opt-In e consente la cancellazione in qualsiasi momento (<a href="/privacy/">Privacy zero cookie</a>).</div>
+      
     </div>
 
     <div class="book-grid">
@@ -182,6 +199,17 @@
   }
 })();
 </script>
-
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('confirmed') === '1' ? 'bonusConfirmed'
+    : params.get('sent') === '1' ? 'bonusSent' : null;
+  if (id) {
+    const banner = document.getElementById(id);
+    banner.hidden = false;
+    banner.focus();
+  }
+})();
+</script>
 </body>
 </html>
