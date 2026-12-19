@@ -317,6 +317,39 @@ body.prymna-apps {
 .store-btn-small { font-size: 0.68rem; font-weight: 600; opacity: 0.84; letter-spacing: 0.02em; }
 .store-btn-big { font-size: 1rem; font-weight: 700; }
 
+.card-stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+.store-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--navy);
+  border: 1px solid rgba(11, 28, 54, 0.22);
+  color: #FFFFFF !important;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+.store-btn-sm:hover { background: var(--teal); transform: translateY(-1px); color: #FFFFFF !important; }
+.store-btn-sm svg { width: 16px; height: 16px; flex-shrink: 0; }
+.app-site-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--teal);
+  text-decoration: none;
+}
+.app-site-link:hover { color: var(--navy); text-decoration: underline; }
+
 /* ---- App Landing Hero Split & Screenshots ---- */
 .app-hero-split {
   display: grid;
