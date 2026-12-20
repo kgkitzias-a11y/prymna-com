@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CronoVia Demo · 12 quiz ufficiali CQC Iniziale (MIT)</title>
+  <meta name="description" content="Prova 12 quiz ufficiali MIT per CQC Iniziale (con esame) e il validatore pausa Reg. (CE) 561/2006 — zero account, zero cookie, nulla salvato.">
+  <link rel="canonical" href="https://prymna.com/apps/cronovia/demo/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CronoVia Demo · 12 quiz ufficiali CQC Iniziale (MIT)">
+  <meta property="og:description" content="Prova 12 quiz ufficiali MIT per CQC Iniziale (con esame) e il validatore pausa Reg. (CE) 561/2006 — zero account, zero cookie, nulla salvato.">
+  <meta property="og:url" content="https://prymna.com/apps/cronovia/demo/">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://prymna.com/apps/cronovia/demo/#page", "name": "CronoVia Demo · 12 quiz ufficiali CQC Iniziale (MIT)", "url": "https://prymna.com/apps/cronovia/demo/", "inLanguage": "it", "description": "Prova 12 quiz ufficiali MIT per CQC Iniziale (con esame) e il validatore pausa Reg. (CE) 561/2006 — zero account, zero cookie, nulla salvato.", "publisher": {"@type": "Organization", "@id": "https://prymna.com/#organization", "name": "Prymna Apps", "url": "https://prymna.com/apps/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prymna", "item": "https://prymna.com/"}, {"@type": "ListItem", "position": 2, "name": "Prymna Apps", "item": "https://prymna.com/apps/"}, {"@type": "ListItem", "position": 3, "name": "CronoVia", "item": "https://prymna.com/apps/cronovia/"}, {"@type": "ListItem", "position": 4, "name": "Demo", "item": "https://prymna.com/apps/cronovia/demo/"}]}</script>
+  <style>
+    :root {
+      --primary: #145A32;
+      --accent: #D48806;
+      --surface: #F5F4EE;
+      --card: #FFFFFF;
+      --ink: #162119;
+      --muted: #4A5A6A;
+      --border: rgba(15, 25, 35, 0.14);
+      --ok-bg: #E7F6EC;
+      --ok-ink: #125E33;
+      --ok-bd: #2C8A52;
+      --bad-bg: #FCECEB;
+      --bad-ink: #8E231D;
+      --bad-bd: #C73E34;
+      --warn-bg: #FEF6E4;
+      --warn-ink: #7A4B00;
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --radius: 16px;
+    }
+    body.night {
+      --surface: #101418;
+      --card: #18212B;
+      --ink: #EEF0EC;
+      --muted: #A9B8C7;
+      --border: rgba(255, 255, 255, 0.14);
+      --ok-bg: rgba(34, 150, 82, 0.18);
+      --ok-ink: #7EE3A5;
+      --ok-bd: #39A968;
+      --bad-bg: rgba(215, 65, 55, 0.2);
+      --bad-ink: #FF9C96;
+      --bad-bd: #E25B52;
+      --warn-bg: rgba(212, 136, 6, 0.2);
+      --warn-ink: #FFD580;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    a { color: var(--primary); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    body.night a { color: #8AC8F5; }
+    .demo-header {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-bottom: 3px solid var(--accent);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 0 18px; width: 100%; }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF !important;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+    .brand-link img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.28);
+      display: block;
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .mode-btn {
+      background: rgba(255,255,255,0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mode-btn:hover { background: rgba(255,255,255,0.22); }
+    .back-link {
+      color: #F3F6FA !important;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+    .back-link:hover { opacity: 1; text-decoration: underline; }
+
+    main { flex: 1; padding: 20px 0 44px; }
+    .demo-bc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .demo-bc a { color: var(--muted); text-decoration: none; }
+    .demo-bc a:hover { text-decoration: underline; }
+
+    .scope-strip {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid rgba(180, 120, 20, 0.35);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .view-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: rgba(0, 0, 0, 0.05);
+      padding: 5px;
+      border-radius: 13px;
+    }
+    body.night .view-tabs { background: rgba(255,255,255,0.06); }
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .view-tab.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(10, 20, 35, 0.06);
+    }
+    .pill-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    body.night .pill-hero { color: #8AC8F5; background: rgba(255,255,255,0.08); }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 2.05rem);
+      line-height: 1.18;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .lead { color: var(--muted); margin: 0 0 18px; font-size: 0.98rem; }
+    .meta-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .meta-chip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .cta-stack { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF !important;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); text-decoration: none; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--ink) !important;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
+    .btn-ghost-sm {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    body.night .status-pill { background: rgba(255,255,255,0.08); }
+
+    /* ---- Quiz Runner ---- */
+    .q-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .q-step { font-size: 0.84rem; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+    .q-code { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    body.night .progress-track { background: rgba(255,255,255,0.12); }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+    .q-cat {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .q-prompt {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 2.8vw, 1.35rem);
+      line-height: 1.35;
+      font-weight: 700;
+      margin: 0 0 16px;
+    }
+    .q-figure-box {
+      margin: 0 0 16px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #FFFFFF;
+    }
+    .q-figure-box.dark-water {
+      background: #071422;
+      border-color: rgba(255,255,255,0.16);
+    }
+    .q-figure-box img {
+      max-width: 100%;
+      max-height: 240px;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    .choices-list { display: flex; flex-direction: column; gap: 10px; }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.42;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(0, 0, 0, 0.02); }
+    body.night .choice-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.04); }
+    .choice-btn:disabled { cursor: default; }
+    .choice-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    body.night .choice-key { background: rgba(255,255,255,0.1); }
+    .choice-btn.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-bd);
+      color: var(--ok-ink);
+    }
+    .choice-btn.is-correct .choice-key { background: var(--ok-bd); color: #FFFFFF; }
+    .choice-btn.is-wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad-bd);
+      color: var(--bad-ink);
+    }
+    .choice-btn.is-wrong .choice-key { background: var(--bad-bd); color: #FFFFFF; }
+
+    .answer-banner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .answer-banner.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-ink); }
+    .answer-banner.bad { background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad-ink); }
+    .q-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ---- Results & Review ---- */
+    .score-ring {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 12px 22px;
+      border-radius: 16px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .score-big { font-size: 2.2rem; line-height: 1; }
+    .score-tot { font-size: 1.1rem; opacity: 0.82; }
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .store-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.025);
+    }
+    body.night .store-box { background: rgba(255,255,255,0.04); }
+    .review-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+    .review-item.ok { border-left: 4px solid var(--ok-bd); }
+    .review-item.bad { border-left: 4px solid var(--bad-bd); }
+
+    /* ---- Mini-Lab Styles ---- */
+    .lab-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      margin-bottom: 8px;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) { .lab-grid { grid-template-columns: 1fr; } }
+    .lab-field label { font-size: 0.88rem; font-weight: 700; display: block; margin-bottom: 6px; }
+    .lab-select, .lab-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+    .lab-range { width: 100%; accent-color: var(--accent); }
+    .lab-result-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.03);
+      font-size: 0.92rem;
+    }
+    body.night .lab-result-box { background: rgba(255,255,255,0.05); }
+    .lab-hint { font-size: 0.9rem; color: var(--muted); margin: 0 0 12px; }
+    .lab-meta { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .lab-disclaimer {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.03);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .lab-divider { height: 1px; background: var(--border); margin: 18px 0; }
+    .lab-btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .lab-chip {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lab-chip:hover:not(:disabled) { border-color: var(--accent); }
+    .lab-chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .lab-chip:disabled { opacity: 0.42; cursor: default; }
+    .lab-chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lab-subtabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .lab-subtab {
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .lab-subtab.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .pill-ok { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--ok-bg); color: var(--ok-ink); font-weight: 800; font-size: 0.82rem; }
+    .pill-warn { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--warn-bg); color: var(--warn-ink); font-weight: 800; font-size: 0.82rem; }
+    .pill-bad { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--bad-bg); color: var(--bad-ink); font-weight: 800; font-size: 0.82rem; }
+    .signal-bars { display: flex; align-items: center; gap: 8px; margin: 10px 0; min-height: 22px; }
+    .sig-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); display: inline-block; }
+    .lab-drill-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lab-drill-choices { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    .lab-drill-btn {
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lab-drill-btn:hover { border-color: var(--accent); }
+    .lab-feedback { margin-top: 10px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+    .lab-feedback.ok { color: var(--ok-ink); }
+    .lab-feedback.bad { color: var(--bad-ink); }
+    .lab-compass-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .mayday-list { margin: 12px 0 0; padding-left: 20px; font-size: 0.88rem; }
+    .mayday-list li { margin-bottom: 4px; font-weight: 600; }
+    .itu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 12px; }
+    .itu-cell {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      background: var(--card);
+    }
+    .itu-cell strong { display: block; font-size: 1.05rem; color: var(--accent); }
+    .itu-cell span { font-size: 0.8rem; font-weight: 700; }
+    .xpdr-bezel {
+      background: #0A1726;
+      color: #E4F0FA;
+      border-radius: 14px;
+      padding: 16px;
+      border: 2px solid #224466;
+    }
+    .xpdr-bezel .lab-chip { background: #13283F; color: #E4F0FA; border-color: #2B4E73; }
+    .xpdr-bezel .lab-feedback.ok { color: #7EE3A5; }
+    .xpdr-bezel .lab-feedback.bad { color: #FF9C96; }
+    .xpdr-prompt { font-size: 0.88rem; margin-bottom: 10px; color: #CFE4F7; }
+    .xpdr-screen {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      background: #040B13;
+      color: #38BDF8;
+      border: 1px solid #1E3A5F;
+      margin-bottom: 12px;
+    }
+    .xpdr-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .xpdr-key {
+      padding: 11px 6px;
+      border-radius: 9px;
+      border: 1px solid #305378;
+      background: #142A42;
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .xpdr-key:hover { background: #1E3D5E; }
+    .xpdr-ident { background: #0088CC; border-color: #38BDF8; }
+    .xpdr-fn { background: #334155; }
+    .tacho-bar {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.1);
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .tacho-fill { height: 100%; transition: width 0.2s ease; }
+    .tacho-fill.ok { background: var(--ok-bd); }
+    .tacho-fill.bad { background: var(--bad-bd); }
+
+    /* ---- Footer ---- */
+    .demo-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 28px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+    .footer-links a { font-weight: 700; text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .header-row { flex-wrap: nowrap; padding: 9px 0; }
+      .brand-link { font-size: 0.9rem; gap: 8px; white-space: nowrap; }
+      .brand-link img { width: 28px; height: 28px; border-radius: 7px; }
+      .mode-btn { padding: 5px 10px; font-size: 0.76rem; white-space: nowrap; }
+      .back-link { display: none; }
+      .panel-card { padding: 18px 16px; }
+      .q-figure-box img { max-height: 190px; }
+      .xpdr-keys { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="demo-header">
+    <div class="wrap header-row">
+      <a class="brand-link" href="/apps/cronovia/">
+        <img src="/assets/apps/icons/cronovia.webp" alt="CronoVia" width="34" height="34">
+        <span>CronoVia · Demo</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="mode-btn" id="night-toggle" aria-pressed="false">Cabina Notturna</button>
+        <a class="back-link" href="/apps/cronovia/">Torna a CronoVia</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <nav class="demo-bc" aria-label="Breadcrumb"><a href="/">Prymna</a> / <a href="/apps/">Prymna Apps</a> / <a href="/apps/cronovia/">CronoVia</a> / <span>Demo</span></nav>
+      <div class="scope-strip">Solo CQC Iniziale (con esame) ed Estensione: questa demo e l’app CronoVia preparano ai 5.528 quiz ufficiali MIT per il conseguimento iniziale ed estensione CQC — NON riguardano il rinnovo quinquennale (corso obbligatorio di 35 ore senza esame).</div>
+
+      <div class="view-tabs" role="tablist" aria-label="Demo sections">
+        <button type="button" role="tab" class="view-tab active" id="tab-quiz" aria-selected="true">12 Quiz Ufficiali</button>
+        <button type="button" role="tab" class="view-tab" id="tab-lab" aria-selected="false">Laboratorio</button>
+      </div>
+
+      <!-- View 1: Start Card -->
+      <section class="panel-card" id="view-start">
+        <div class="pill-hero">12 quiz ufficiali · Nessun account · Nulla viene salvato</div>
+        <h1>CronoVia: CQC Merci &amp; Persone</h1>
+        <p class="lead">Prova 12 quiz ufficiali MIT per CQC Iniziale (con esame) e il validatore pausa Reg. (CE) 561/2006 — zero account, zero cookie, nulla salvato.</p>
+        <div class="meta-chips">
+          <span class="meta-chip">5.528 quesiti ufficiali nell’app completa</span>
+          <span class="meta-chip">Nuovo Listato CQC (D.L. 30 Luglio 2021 · Agg. 25.11.2025 · 5.528 quiz)</span>
+        </div>
+        <div class="cta-stack">
+          <button type="button" class="btn-primary" id="btn-start">Inizia 12 quiz ufficiali →</button>
+          <button type="button" class="btn-secondary" id="btn-start-lab">Vai al laboratorio didattico (non ufficiale)</button>
+        </div>
+      </section>
+
+      <!-- View 2: Active Quiz Question -->
+      <section class="panel-card" id="view-quiz" hidden>
+        <div class="q-topbar">
+          <span class="q-step" id="q-step"></span>
+          <span class="q-code" id="q-code"></span>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="q-progress"></div></div>
+        <div class="q-cat" id="q-cat"></div>
+        <h2 class="q-prompt" id="q-prompt"></h2>
+        <div class="q-figure-box" id="q-fig-box" hidden>
+          <img id="q-fig-img" src="" alt="">
+        </div>
+        <div class="choices-list" id="q-choices"></div>
+        <div class="answer-banner" id="q-feedback" hidden></div>
+        <div class="q-footer">
+          <button type="button" class="btn-primary" id="btn-next" hidden></button>
+        </div>
+      </section>
+
+      <!-- View 3: Results Summary -->
+      <section class="panel-card" id="view-results" hidden>
+        <div class="score-ring">
+          <span class="score-big" id="res-score">0</span>
+          <span class="score-tot">/ 12</span>
+        </div>
+        <h2 style="margin:0 0 8px;font-family:var(--font-display);">Il tuo risultato</h2>
+        <p class="lead" style="margin-bottom:16px;">Hai completato tutti i 12 quesiti ufficiali. Nessun dato viene salvato sul dispositivo o inviato a server esterni.</p>
+        <div class="cta-stack">
+          <button type="button" class="btn-primary" id="btn-res-lab">Apri il Laboratorio interattivo</button>
+          <button type="button" class="btn-secondary" id="btn-retry">Ripeti la demo</button>
+          <button type="button" class="btn-secondary" id="btn-toggle-review">Rivedi le risposte</button>
+        </div>
+
+        <div class="store-box">
+          <div style="font-weight:800;margin-bottom:10px;">CronoVia: CQC Merci &amp; Persone · €9,99 · Acquisto unico</div>
+          <div class="cta-stack">
+            <span class="status-pill">In arrivo · iOS &amp; Android</span>
+            <a class="btn-secondary" href="/assets/apps/cheatsheets/cronovia-cheatsheet-a4.pdf" target="_blank" rel="noopener">Scarica scheda A4 stampabile (PDF)</a>
+          </div>
+        </div>
+
+        <div id="review-wrap" hidden>
+          <h3 style="margin:20px 0 8px;">Riepilogo delle 12 risposte</h3>
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </section>
+
+      <!-- View 4: Bespoke Interactive Mini-Lab -->
+      <section class="panel-card" id="view-lab" hidden>
+        <span class="lab-badge">Laboratorio didattico (non ufficiale)</span>
+        <h2 style="margin:0 0 12px;font-family:var(--font-display);font-size:1.35rem;">Validatore Pausa · Regola generale / Trasporto Merci (Reg. CE 561/2006)</h2>
+        
+        <p class="lab-hint"><strong>Regola generale / Trasporto Merci (Reg. CE 561/2006):</strong> dopo 4h 30m di guida serve un’interruzione di 45 min, oppure due frazioni nell’ordine <strong>prima ≥ 15 min, poi ≥ 30 min</strong>.</p>
+        <div class="lab-btn-row" id="cv-presets">
+          <button type="button" class="lab-chip" data-b1="15" data-b2="30" data-hrs="9">15' + 30' · 9h guida</button>
+          <button type="button" class="lab-chip" data-b1="30" data-b2="15" data-hrs="9">30' + 15' · 9h guida</button>
+          <button type="button" class="lab-chip" data-b1="45" data-b2="0" data-hrs="10">45' unica · 10h (estesa)</button>
+          <button type="button" class="lab-chip" data-b1="10" data-b2="35" data-hrs="11">10' + 35' · 11h guida</button>
+        </div>
+        <div class="lab-grid" style="margin-top:12px;">
+          <div class="lab-field">
+            <label for="cv-b1">1ª frazione di interruzione: <strong id="cv-b1-val">15 min</strong></label>
+            <input id="cv-b1" type="range" min="0" max="60" step="5" value="15" class="lab-range" />
+            <label for="cv-b2" style="margin-top:10px;display:block;">2ª frazione di interruzione: <strong id="cv-b2-val">30 min</strong></label>
+            <input id="cv-b2" type="range" min="0" max="60" step="5" value="30" class="lab-range" />
+          </div>
+          <div class="lab-field">
+            <label for="cv-hrs">Guida giornaliera totale: <strong id="cv-hrs-val">9,0 ore</strong></label>
+            <input id="cv-hrs" type="range" min="4" max="12" step="0.5" value="9" class="lab-range" />
+            <div class="tacho-bar" id="cv-tacho-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div id="cv-out" class="lab-result-box"></div>
+        <p class="lab-disclaimer"><strong>Nota Reg. (UE) 2024/1258 (Trasporto occasionale passeggeri):</strong> per i soli servizi occasionali di trasporto passeggeri su autobus, il Reg. (UE) 2024/1258 consente di suddividere l’interruzione di 45 minuti in <strong>due interruzioni di almeno 15 minuti ciascuna in qualsiasi ordine</strong> (es. 20' + 25' o 30' + 15'). La regola 15' + 30' sopra verificata resta obbligatoria per il trasporto merci e la regola generale.</p>
+        
+      </section>
+    </div>
+  </main>
+
+  <footer class="demo-footer">
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="/apps/cronovia/privacy/">Privacy (Zero Cookie)</a>
+        <a href="/apps/cronovia/support/">Supporto</a>
+        <a href="/impressum/">Note legali / Impressum</a>
+        <a href="https://www.ilportaledellautomobilista.it/web/portale-automobilista/listati-quiz-patenti" target="_blank" rel="noopener">Ministero delle Infrastrutture e dei Trasporti (MIT · CC-BY 3.0 IT) ↗</a>
+      </div>
+      <div>Zero cookie · Zero memoria nel browser · Zero script esterni. GitHub Pages registra solo i log tecnici di connessione HTTPS.</div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    var DATA = {"slug": "cronovia", "shortName": "CronoVia", "storeLiveIos": false, "storeLiveAndroid": false, "iosUrl": "", "androidUrl": "", "appleProviderToken": "", "ui": {"start_pill": "12 quiz ufficiali · Nessun account · Nulla viene salvato", "start_btn": "Inizia 12 quiz ufficiali →", "lab_shortcut": "Vai al laboratorio didattico (non ufficiale)", "tab_quiz": "12 Quiz Ufficiali", "tab_lab": "Laboratorio", "q_counter": "Domanda {n} di {total}", "next_btn": "Prossima domanda →", "finish_btn": "Risultato e Laboratorio →", "correct_badge": "Esatto", "wrong_badge": "Risposta errata", "official_label": "Risposta ufficiale:", "results_title": "Il tuo risultato", "results_sub": "Hai completato tutti i 12 quesiti ufficiali. Nessun dato viene salvato sul dispositivo o inviato a server esterni.", "retry_btn": "Ripeti la demo", "review_btn": "Rivedi le risposte", "open_lab_btn": "Apri il Laboratorio interattivo", "pdf_btn": "Scarica scheda A4 stampabile (PDF)", "store_ios_btn": "Scarica su App Store (iOS)", "store_and_btn": "Scarica su Google Play (Android)", "coming_soon": "In arrivo · iOS & Android", "android_soon": "Android: In arrivo", "back_app": "Torna a CronoVia", "privacy_lbl": "Privacy (Zero Cookie)", "impressum_lbl": "Note legali / Impressum", "support_lbl": "Supporto", "night_toggle": "Cabina Notturna", "day_toggle": "Modalità giorno", "review_title": "Riepilogo delle 12 risposte", "your_answer": "La tua risposta:", "stat_pool": "5.528 quesiti ufficiali nell’app completa", "privacy_note": "Zero cookie · Zero memoria nel browser · Zero script esterni. GitHub Pages registra solo i log tecnici di connessione HTTPS."}, "questions": [{"id": "CQC-31917", "code": "Parte Comune · ID 31917", "category": "Cap. 06 · Reg. 561/2006 e tachigrafo", "prompt": "La determinazione, per legge, dei tempi massimi di guida e di riposo, mira a migliorare le condizioni sociali dei conducenti obbligati ad utilizzare il tachigrafo", "choices": ["VERO", "FALSO"], "correctIndex": 0, "officialAnswers": ["VERO"], "figure": null}, {"id": "CQC-31067", "code": "Parte Comune · ID 31067", "category": "Cap. 01 · Catena cinematica", "prompt": "La coppia motrice è generata dalla forza applicata dal sistema frenante sui mozzi delle ruote", "choices": ["VERO", "FALSO"], "correctIndex": 1, "officialAnswers": ["FALSO"], "figure": null}, {"id": "CQC-32998", "code": "Speciale Merci · ID 32998", "category": "Cap. 11 · Carico e fissaggio merci", "prompt": "Le merci si distinguono in base allo stato naturale che può essere di tipo solido, liquido e gassoso", "choices": ["VERO", "FALSO"], "correctIndex": 0, "officialAnswers": ["VERO"], "figure": null}, {"id": "CQC-34662", "code": "Speciale Persone · ID 34662", "category": "Cap. 14 · Guida e sicurezza passeggeri", "prompt": "Il beccheggio del veicolo non influenza la stabilità di marcia", "choices": ["VERO", "FALSO"], "correctIndex": 1, "officialAnswers": ["FALSO"], "figure": null}, {"id": "CQC-31140", "code": "Parte Comune · ID 31140", "category": "Cap. 02 · Freni e sicurezza", "prompt": "I sistemi elettronici avanzati, servono ad aumentare la sicurezza attiva e passiva del veicolo", "choices": ["VERO", "FALSO"], "correctIndex": 0, "officialAnswers": ["VERO"], "figure": null}, {"id": "CQC-31912", "code": "Parte Comune · ID 31912", "category": "Cap. 06 · Reg. 561/2006 e tachigrafo", "prompt": "La determinazione per legge, dei tempi di guida e di riposo ha lo scopo di ridurre l'usura dei veicoli", "choices": ["VERO", "FALSO"], "correctIndex": 1, "officialAnswers": ["FALSO"], "figure": null}, {"id": "CQC-33251", "code": "Speciale Merci · ID 33251", "category": "Cap. 12 · Normativa merci, CMR e ADR", "prompt": "Gli autoveicoli adibiti al carico, compattazione trasporto e scarico di rifiuti solidi urbani, sono esenti dalla disciplina dell'autotrasporto di merci perché ad uso speciale", "choices": ["VERO", "FALSO"], "correctIndex": 1, "officialAnswers": ["FALSO"], "figure": null}, {"id": "CQC-35441", "code": "Speciale Persone · ID 35441", "category": "Cap. 15 · Classi autobus e scuolabus", "prompt": "Le forze resistenti che agiscono su un veicolo sono quelle che si oppongono al suo avanzamento", "choices": ["VERO", "FALSO"], "correctIndex": 0, "officialAnswers": ["VERO"], "figure": null}, {"id": "CQC-31497", "code": "Parte Comune · ID 31497", "category": "Cap. 04 · Emergenze e soccorso", "prompt": "Entro i limiti di aderenza lo spazio di frenata non dipende dal peso del veicolo", "choices": ["VERO", "FALSO"], "correctIndex": 0, "officialAnswers": ["VERO"], "figure": null}, {"id": "CQC-32110", "code": "Parte Comune · ID 32110", "category": "Cap. 07 · Circolazione UE e documenti", "prompt": "I cittadini di Stati membri UE hanno diritto di entrare, circolare e soggiornare in Italia per non più di tre mesi, a condizione che abbiano un passaporto munito di visto d'ingresso", "choices": ["VERO", "FALSO"], "correctIndex": 1, "officialAnswers": ["FALSO"], "figure": null}, {"id": "CQC-34343", "code": "Speciale Merci · ID 34343", "category": "Cap. 13 · Mercato merci e ATP", "prompt": "L'aumento o la diminuzione del costo del trasporto si riflette sul costo dei prodotti trasportati", "choices": ["VERO", "FALSO"], "correctIndex": 0, "officialAnswers": ["VERO"], "figure": null}, {"id": "CQC-35833", "code": "Speciale Persone · ID 35833", "category": "Cap. 16 · Servizi linea e noleggio", "prompt": "L'ottimizzazione delle risorse, nel contesto dell'autotrasporto di persone, è certamente legata alla scelta della modalità di trasporto stradale", "choices": ["VERO", "FALSO"], "correctIndex": 1, "officialAnswers": ["FALSO"], "figure": null}]};
+    var LETTERS = ['A', 'B', 'C', 'D'];
+    var state = {
+      mode: 'start',
+      idx: 0,
+      answers: [],
+      night: false
+    };
+
+    function getCampaign() {
+      try {
+        var params = new URLSearchParams(window.location.search || '');
+        var raw = (params.get('c') || '').trim().toLowerCase();
+        return /^[a-z0-9_]{1,30}$/.test(raw) ? raw : 'demo_web';
+      } catch (_e) {
+        return 'demo_web';
+      }
+    }
+
+    function wireCampaignLinks() {
+      var camp = getCampaign();
+      var iosEl = document.getElementById('cta-ios');
+      if (iosEl && DATA.storeLiveIos && DATA.iosUrl) {
+        var iosHref = DATA.iosUrl;
+        if (DATA.appleProviderToken) {
+          var sep = iosHref.indexOf('?') === -1 ? '?' : '&';
+          iosHref = iosHref + sep + 'pt=' + encodeURIComponent(DATA.appleProviderToken) + '&ct=' + encodeURIComponent(camp) + '&mt=8';
+        }
+        iosEl.setAttribute('href', iosHref);
+      }
+      var andEl = document.getElementById('cta-android');
+      if (andEl && DATA.storeLiveAndroid && DATA.androidUrl) {
+        var refVal = 'utm_source=prymna_web&utm_medium=demo&utm_campaign=' + camp;
+        var sepA = DATA.androidUrl.indexOf('?') === -1 ? '?' : '&';
+        andEl.setAttribute('href', DATA.androidUrl + sepA + 'referrer=' + encodeURIComponent(refVal));
+      }
+    }
+
+    var vStart = document.getElementById('view-start');
+    var vQuiz = document.getElementById('view-quiz');
+    var vResults = document.getElementById('view-results');
+    var vLab = document.getElementById('view-lab');
+    var tabQuiz = document.getElementById('tab-quiz');
+    var tabLab = document.getElementById('tab-lab');
+
+    function showSection(name) {
+      state.mode = name;
+      vStart.hidden = name !== 'start';
+      vQuiz.hidden = name !== 'quiz';
+      vResults.hidden = name !== 'results';
+      vLab.hidden = name !== 'lab';
+      var isLab = name === 'lab';
+      tabQuiz.classList.toggle('active', !isLab);
+      tabQuiz.setAttribute('aria-selected', String(!isLab));
+      tabLab.classList.toggle('active', isLab);
+      tabLab.setAttribute('aria-selected', String(isLab));
+      window.scrollTo(0, 0);
+    }
+
+    function renderQuestion() {
+      var q = DATA.questions[state.idx];
+      var total = DATA.questions.length;
+      document.getElementById('q-step').textContent = DATA.ui.q_counter.replace('{n}', String(state.idx + 1)).replace('{total}', String(total));
+      document.getElementById('q-code').textContent = q.code;
+      document.getElementById('q-cat').textContent = q.category;
+      document.getElementById('q-prompt').textContent = q.prompt;
+      document.getElementById('q-progress').style.width = String(Math.round(((state.idx + 1) / total) * 100)) + '%';
+
+      var figBox = document.getElementById('q-fig-box');
+      var figImg = document.getElementById('q-fig-img');
+      if (q.figure && q.figure.src) {
+        figImg.src = q.figure.src;
+        figImg.alt = q.figure.alt || '';
+        figBox.classList.toggle('dark-water', Boolean(q.figure.darkBg));
+        figBox.hidden = false;
+      } else {
+        figImg.removeAttribute('src');
+        figBox.hidden = true;
+      }
+
+      var list = document.getElementById('q-choices');
+      list.innerHTML = '';
+      var fb = document.getElementById('q-feedback');
+      var nextBtn = document.getElementById('btn-next');
+      fb.hidden = true;
+      nextBtn.hidden = true;
+
+      var existingPick = state.answers[state.idx];
+      q.choices.forEach(function (text, cIdx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.setAttribute('data-choice', String(cIdx));
+        var kSpan = document.createElement('span');
+        kSpan.className = 'choice-key';
+        kSpan.textContent = LETTERS[cIdx] || String(cIdx + 1);
+        var tSpan = document.createElement('span');
+        tSpan.textContent = text;
+        btn.appendChild(kSpan);
+        btn.appendChild(tSpan);
+        btn.addEventListener('click', function () {
+          if (typeof state.answers[state.idx] === 'number') return;
+          state.answers[state.idx] = cIdx;
+          applyLock(q, cIdx);
+        });
+        list.appendChild(btn);
+      });
+
+      if (typeof existingPick === 'number') {
+        applyLock(q, existingPick);
+      }
+    }
+
+    function applyLock(q, chosenIdx) {
+      var isOk = chosenIdx === q.correctIndex;
+      var btns = document.querySelectorAll('#q-choices .choice-btn');
+      Array.prototype.forEach.call(btns, function (b, i) {
+        b.disabled = true;
+        if (i === q.correctIndex) b.classList.add('is-correct');
+        else if (i === chosenIdx) b.classList.add('is-wrong');
+      });
+      var fb = document.getElementById('q-feedback');
+      fb.className = 'answer-banner ' + (isOk ? 'ok' : 'bad');
+      fb.innerHTML = '';
+      var strong = document.createElement('strong');
+      strong.textContent = (isOk ? DATA.ui.correct_badge : DATA.ui.wrong_badge) + ' · ' + DATA.ui.official_label + ' ';
+      var ansSpan = document.createElement('span');
+      ansSpan.textContent = q.officialAnswers.join(' / ');
+      fb.appendChild(strong);
+      fb.appendChild(ansSpan);
+      fb.hidden = false;
+
+      var nextBtn = document.getElementById('btn-next');
+      nextBtn.textContent = state.idx === DATA.questions.length - 1 ? DATA.ui.finish_btn : DATA.ui.next_btn;
+      nextBtn.hidden = false;
+    }
+
+    function renderResults() {
+      var correct = 0;
+      var revList = document.getElementById('review-list');
+      revList.innerHTML = '';
+      DATA.questions.forEach(function (q, i) {
+        var pick = state.answers[i];
+        var ok = pick === q.correctIndex;
+        if (ok) correct += 1;
+        var row = document.createElement('div');
+        row.className = 'review-item ' + (ok ? 'ok' : 'bad');
+        var p1 = document.createElement('div');
+        p1.style.fontWeight = '700';
+        p1.textContent = String(i + 1) + '. ' + q.prompt;
+        var p2 = document.createElement('div');
+        p2.style.marginTop = '4px';
+        p2.textContent = DATA.ui.your_answer + ' ' + (typeof pick === 'number' ? q.choices[pick] : '—') + ' · ' + DATA.ui.official_label + ' ' + q.officialAnswers.join(' / ');
+        row.appendChild(p1);
+        row.appendChild(p2);
+        revList.appendChild(row);
+      });
+      document.getElementById('res-score').textContent = String(correct);
+      document.getElementById('review-wrap').hidden = true;
+      showSection('results');
+    }
+
+    document.getElementById('btn-start').addEventListener('click', function () {
+      state.idx = 0;
+      state.answers = [];
+      showSection('quiz');
+      renderQuestion();
+    });
+    document.getElementById('btn-start-lab').addEventListener('click', function () { showSection('lab'); });
+    document.getElementById('btn-res-lab').addEventListener('click', function () { showSection('lab'); });
+    document.getElementById('btn-retry').addEventListener('click', function () {
+      state.idx = 0;
+      state.answers = [];
+      showSection('quiz');
+      renderQuestion();
+    });
+    document.getElementById('btn-toggle-review').addEventListener('click', function () {
+      var rw = document.getElementById('review-wrap');
+      rw.hidden = !rw.hidden;
+    });
+    document.getElementById('btn-next').addEventListener('click', function () {
+      if (state.idx < DATA.questions.length - 1) {
+        state.idx += 1;
+        renderQuestion();
+        window.scrollTo(0, 0);
+      } else {
+        renderResults();
+      }
+    });
+    tabQuiz.addEventListener('click', function () {
+      if (state.answers.length === DATA.questions.length && state.mode === 'lab') {
+        showSection('results');
+      } else if (state.answers.length > 0 || state.idx > 0) {
+        showSection('quiz');
+        renderQuestion();
+      } else {
+        showSection('start');
+      }
+    });
+    tabLab.addEventListener('click', function () { showSection('lab'); });
+
+    var nightBtn = document.getElementById('night-toggle');
+    nightBtn.addEventListener('click', function () {
+      state.night = !state.night;
+      document.body.classList.toggle('night', state.night);
+      nightBtn.setAttribute('aria-pressed', String(state.night));
+      nightBtn.textContent = state.night ? DATA.ui.day_toggle : DATA.ui.night_toggle;
+    });
+
+    
+  function initLab() {
+    var b1El = document.getElementById('cv-b1');
+    var b2El = document.getElementById('cv-b2');
+    var hrsEl = document.getElementById('cv-hrs');
+    var b1Val = document.getElementById('cv-b1-val');
+    var b2Val = document.getElementById('cv-b2-val');
+    var hrsVal = document.getElementById('cv-hrs-val');
+    var bar = document.getElementById('cv-tacho-bar');
+    var out = document.getElementById('cv-out');
+    if (!b1El || !b2El || !hrsEl || !out) return;
+
+    function update() {
+      var b1 = Number(b1El.value) || 0;
+      var b2 = Number(b2El.value) || 0;
+      var hrs = Number(hrsEl.value) || 9;
+      b1Val.textContent = b1 + ' min';
+      b2Val.textContent = b2 + ' min';
+      hrsVal.textContent = hrs.toFixed(1).replace('.', ',') + ' ore';
+
+      var breakOk = (b1 >= 45) || (b1 >= 15 && b2 >= 30);
+      var breakMsg = b1 >= 45
+        ? 'Interruzione unica ≥ 45 min: VALIDA (Reg. CE 561/2006 art. 7).'
+        : (b1 >= 15 && b2 >= 30
+          ? 'Pausa frazionata ' + b1 + "' + " + b2 + "' (1ª ≥ 15', 2ª ≥ 30'): VALIDA per regola generale / trasporto merci."
+          : 'INFRAZIONE (Regola generale / Trasporto Merci): ' + b1 + "' + " + b2 + "' NON rispetta l’ordine obbligatorio 1ª ≥ 15' seguita da 2ª ≥ 30' (o unica ≥ 45').");
+
+      var hrsOk = hrs <= 10;
+      var hrsMsg = hrs <= 9
+        ? 'Guida giornaliera ≤ 9 ore: REGOLARE.'
+        : (hrs <= 10
+          ? 'Guida giornaliera fino a 10 ore: CONSENTITA al massimo 2 volte a settimana.'
+          : 'INFRAZIONE: supera il limite massimo giornaliero di 10 ore.');
+
+      if (bar) {
+        var pctDrive = Math.min(100, Math.round((hrs / 12) * 100));
+        bar.innerHTML = '<div class="tacho-fill ' + (hrsOk ? 'ok' : 'bad') + '" style="width:' + pctDrive + '%;"></div>';
+      }
+      var allOk = breakOk && hrsOk;
+      out.innerHTML =
+        '<div><span class="' + (allOk ? 'pill-ok' : 'pill-bad') + '">' +
+        (allOk ? 'TURNO CONFORME (Regola generale / Trasporto Merci)' : 'INFRAZIONE RILEVATA (Reg. CE 561/2006)') +
+        '</span></div>' +
+        '<p style="margin:8px 0 4px;"><strong>Interruzione:</strong> ' + breakMsg + '</p>' +
+        '<p style="margin:0;"><strong>Guida giornaliera:</strong> ' + hrsMsg + '</p>';
+    }
+    b1El.addEventListener('input', update);
+    b2El.addEventListener('input', update);
+    hrsEl.addEventListener('input', update);
+    Array.prototype.forEach.call(document.querySelectorAll('#cv-presets [data-b1]'), function (btn) {
+      btn.addEventListener('click', function () {
+        b1El.value = btn.getAttribute('data-b1');
+        b2El.value = btn.getAttribute('data-b2');
+        hrsEl.value = btn.getAttribute('data-hrs');
+        update();
+      });
+    });
+    update();
+  }
+
+
+    wireCampaignLinks();
+    initLab();
+  })();
+  </script>
+</body>
+</html>
