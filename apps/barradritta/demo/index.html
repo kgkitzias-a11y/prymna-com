@@ -102,19 +102,20 @@
       border: 1px solid rgba(255,255,255,0.28);
       display: block;
     }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 100%; }
     .mode-btn {
-      background: rgba(255,255,255,0.14);
+      background: var(--primary);
       color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.28);
+      border: 1.5px solid rgba(255,255,255,0.48);
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      max-width: 100%;
     }
-    .mode-btn:hover { background: rgba(255,255,255,0.22); }
+    .mode-btn:hover { filter: brightness(1.12); }
     .back-link {
       color: #F3F6FA !important;
       text-decoration: none;
@@ -615,12 +616,13 @@
     .footer-links a:hover { text-decoration: underline; }
 
     @media (max-width: 600px) {
-      .header-row { flex-wrap: nowrap; padding: 9px 0; }
-      .brand-link { font-size: 0.9rem; gap: 8px; white-space: nowrap; }
-      .brand-link img { width: 28px; height: 28px; border-radius: 7px; }
-      .mode-btn { padding: 5px 10px; font-size: 0.76rem; white-space: nowrap; }
+      .header-row { flex-wrap: wrap; padding: 9px 0; gap: 8px; }
+      .brand-link { font-size: 0.9rem; gap: 8px; min-width: 0; max-width: 100%; flex-wrap: wrap; }
+      .brand-link img { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; }
+      .mode-btn { padding: 5px 10px; font-size: 0.76rem; white-space: normal; text-align: center; }
       .back-link { display: none; }
       .panel-card { padding: 18px 16px; }
+      h1, h2, h3, p, a, button, .brand-link, .pill, .stat-chip { overflow-wrap: anywhere; max-width: 100%; }
       .q-figure-box img { max-height: 190px; }
       .xpdr-keys { grid-template-columns: repeat(5, 1fr); gap: 6px; }
     }

@@ -7,6 +7,8 @@
   --navy-deep: #061122;
   --orange: #E06D22;
   --orange-hover: #C95B14;
+  --orange-btn: #B84A0B;
+  --orange-btn-hover: #9C3D07;
   --brass: #C89B3C;
   --brass-light: #F6ECD4;
   --sage: #2D5A43;
@@ -222,11 +224,11 @@ h1, h2, h3, .serif { font-family: var(--font-display); font-weight: 600; letter-
 }
 .btn:hover { transform: translateY(-2px); }
 .btn-orange {
-  background: var(--orange);
+  background: var(--orange-btn);
   color: #fff;
-  box-shadow: 0 10px 26px rgba(224, 109, 34, 0.34);
+  box-shadow: 0 10px 26px rgba(184, 74, 11, 0.34);
 }
-.btn-orange:hover { background: var(--orange-hover); box-shadow: 0 14px 32px rgba(224, 109, 34, 0.42); }
+.btn-orange:hover { background: var(--orange-btn-hover); box-shadow: 0 14px 32px rgba(184, 74, 11, 0.42); }
 .btn-gold {
   background: var(--brass);
   color: var(--navy-deep);
