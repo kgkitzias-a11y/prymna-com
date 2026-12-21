@@ -3,15 +3,6 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://prymna.com/</loc></url>
   <url>
-    <loc>https://prymna.com/bonus/</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/bonus/"/>
-  </url>
-  <url>
     <loc>https://prymna.com/bulk/</loc>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bulk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://prymna.com/bulk/"/>
@@ -33,40 +24,49 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/etablissements/"/>
   </url>
   <url>
-    <loc>https://prymna.com/de/bonus/</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/bonus/"/>
+    <loc>https://prymna.com/puzzle-post/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/puzzle-post/"/>
   </url>
   <url>
-    <loc>https://prymna.com/fr/bonus/</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/bonus/"/>
+    <loc>https://prymna.com/de/puzzle-post/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/puzzle-post/"/>
   </url>
   <url>
-    <loc>https://prymna.com/it/bonus/</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/bonus/"/>
+    <loc>https://prymna.com/fr/puzzle-post/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/puzzle-post/"/>
   </url>
   <url>
-    <loc>https://prymna.com/es/bonus/</loc>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/bonus/"/>
-    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/bonus/"/>
+    <loc>https://prymna.com/it/puzzle-post/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/puzzle-post/"/>
+  </url>
+  <url>
+    <loc>https://prymna.com/es/puzzle-post/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prymna.com/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://prymna.com/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://prymna.com/de/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://prymna.com/fr/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://prymna.com/it/puzzle-post/"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://prymna.com/es/puzzle-post/"/>
   </url>
   <url><loc>https://prymna.com/printables/</loc></url>
   <url><loc>https://prymna.com/de/kostenlose-raetsel-senioren/</loc></url>
